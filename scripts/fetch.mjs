@@ -1,7 +1,8 @@
 import { writeFile, mkdir } from "node:fs/promises";
 
-const KEY = process.env.DATA_GO_KR_KEY;
+const KEY = (process.env.DATA_GO_KR_KEY || "").replace(/\s/g, "");
 if (!KEY) { console.error("DATA_GO_KR_KEY 비밀값이 없어요."); process.exit(1); }
+console.log(`인증키 길이: ${KEY.length}자 (정상은 64자)`);
 const BASE = "https://api.odcloud.kr/api/gov24/v3";
 const PER_PAGE = 1000;
 const NEW_DAYS = 14;
@@ -10,8 +11,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJSON(url, tries = 4) {
   for (let t = 1; t <= tries; t++) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(url, { signal: AbortSignal.timeout(60000), headers: { Authorization: "Infuser " + KEY } });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
       return await res.json();
     } catch (e) {
       if (t === tries) throw e;
