@@ -1,0 +1,16 @@
+{
+  "name": "청년 혜택 일정표",
+  "short_name": "청년혜택",
+  "description": "내 조건에 맞는 정부·지자체 청년 혜택과 신청 일정을 한눈에",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111114",
+  "theme_color": "#3a6df0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
