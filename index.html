@@ -105,10 +105,10 @@ details.it summary::-webkit-details-marker{display:none}
 .rowmain{flex:1;display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 0;border:0;background:none;color:var(--ink);text-align:start;cursor:pointer}
 .rt{flex:1}.rt b{display:block;font-size:16px;line-height:1.35}.rt span{display:block;font-size:13.5px;color:var(--sub);margin-top:2px}
 .isdone .rt b{text-decoration:line-through;color:var(--sub)}
-.ic{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.ic{flex:none;width:44px;height:40px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:-.3px;white-space:nowrap}
 .ic-house{background:light-dark(#e8efff,#1c2847);color:var(--blue)}.ic-job{background:light-dark(#e3f6ef,#14302a);color:var(--grn)}.ic-money{background:light-dark(#fff3e3,#33240f);color:var(--org)}.ic-edu{background:light-dark(#f1e8ff,#2a1f40);color:light-dark(#7b4fd6,#b293ff)}.ic-culture{background:light-dark(#ffe8ef,#3a1c26);color:light-dark(#d6336c,#ff7aa5)}.ic-health{background:light-dark(#e6f7fb,#13303a);color:light-dark(#0b8aa6,#4fd0ea)}.ic-baby{background:light-dark(#fff0e6,#3a2516);color:light-dark(#d9620b,#ffa063)}.ic-etc{background:var(--gray);color:var(--sub)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:0;border-radius:18px;background:var(--gray);color:var(--ink);padding:14px 12px;cursor:pointer;text-align:start}.tile b{font-size:15px}.tile span{font-size:13px;color:var(--sub)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:0;border-radius:18px;background:var(--gray);color:var(--ink);padding:14px 12px;cursor:pointer;text-align:start}.tile b{font-size:15px}.tdot{width:28px;height:6px;border-radius:3px}.tile span{font-size:13px;color:var(--sub)}
 .more{display:block;width:100%;min-height:48px;border:0;background:none;color:var(--sub);font-size:15px;font-weight:500;cursor:pointer}
 .banner{display:block;width:100%;text-align:start;border:0;border-radius:18px;background:var(--bluet);color:var(--ink);padding:16px 18px;margin-top:24px;cursor:pointer}.banner b{display:block;font-size:16px;color:var(--blue)}.banner span{font-size:14px;color:var(--sub)}
 .cnt{font-size:14px;color:var(--sub);margin:12px 0 0}
@@ -414,7 +414,7 @@ const STEPS=['birth','status','sal','home','marry','baby','prof','crisis','want'
 const steps=()=>STEPS.filter(x=>x!=='company');
 const isW=()=>false;
 const CRISIS={lostjob:['갑자기 일을 잃었어요','실직·해고·폐업·휴업',/실직|실업|폐업|휴업|긴급복지|구직급여/],fraud:['전세사기 피해·보증금을 못 받고 있어요','',/전세사기|전세피해|임차보증금|보증금 반환/],ill:['큰 병이나 사고로 치료 중이에요','본인 또는 가족',/의료비|질병|질환|재난적|긴급복지/],disaster:['화재·수해 같은 재난 피해를 입었어요','',/재난|재해|화재|수해|풍수해|피해복구/],debt:['빚·연체로 생활이 어려워요','',/채무|신용회복|부채|서민금융|긴급복지/],care:['아픈 가족을 돌보고 있어요','가족돌봄청년',/가족돌봄|돌봄청년|영케어러/],isolate:['집 밖에 나가기 힘들어졌어요','고립·은둔',/고립|은둔/],moved:['최근에 이사 왔어요','신규 전입',/전입/]};
-const WANT={house:['주거·월세·전세',/주거|자립/],job:['취업·창업',/고용|창업|일자리/],money:['자산·생활비',/생활안정|금융|자산/],edu:['교육·자격증',/교육|훈련|학습/],culture:['문화·여가',/문화|체육|여가|관광/],health:['건강·의료',/보건|의료|건강/],baby:['결혼·임신·출산',/임신|출산|보육|결혼/]};
+const WANT={house:['주거·월세·전세',/주거|자립|월세|전세|임대/],job:['취업·창업',/고용|창업|일자리/],money:['자산·생활비',/생활안정|금융|자산/],edu:['교육·자격증',/교육|훈련|학습/],culture:['문화·여가',/문화|체육|여가|관광/],health:['건강·의료',/보건|의료|건강/],baby:['결혼·임신·출산',/임신|출산|보육|결혼/]};
 let view=P.birth?'plan':'onb',si=0,filter='all',sheet=null,openId=null;
 const opt=(k,v,t,s)=>`<button type="button" class="opt" data-k="${k}" data-v="${v}" aria-pressed="${P[k]===v}"><span>${t}${s?`<small>${s}</small>`:''}</span><span class="ck">✓</span></button>`;
 function onb(){
@@ -455,7 +455,7 @@ function onb(){
 
 /* 일정표 */
 function items(){
- const sv=Object.values(SAVED).map(s=>({id:'sv-'+s.id,src:'gov',cat:'start',title:s.n,amt:s.benefit||s.sum||'',date:null,dlabel:'내가 담은 혜택'+(s.due?' · '+s.due:''),what:s.sum,where:s.how||s.org,docs:[],url:s.url,always:true}));
+ const sv=Object.values(SAVED).map(s=>({id:'sv-'+s.id,field:s.field||'',src:'gov',cat:'start',title:s.n,amt:s.benefit||s.sum||'',date:null,dlabel:'내가 담은 혜택'+(s.due?' · '+s.due:''),what:s.sum,where:s.how||s.org,docs:[],url:s.url,always:true}));
  return [...govItems(),...coItems(),...sv].filter(x=>active(x.cat)).map(x=>({...x,done:!!DONE[x.id],cs:x.cs||CK(x.id)}));
 }
 function dateBox(x){
@@ -564,8 +564,8 @@ function admin(){
 /* ===== 토스식 앱 화면: 홈 · 혜택 · 내 일정 · 더보기 ===== */
 let tab='home',detail=null,listCat='all',listShow=15,listF=null;
 const CATK={house:'주거',job:'취업',money:'생활비·자산',edu:'교육',culture:'문화',health:'건강',baby:'결혼·출산',etc:'기타'};
-const CATG={house:'주',job:'취',money:'돈',edu:'교',culture:'문',health:'건',baby:'가',etc:'+'};
-function curCat(x){const M={'g-kua':'job','g-ui':'job','g-intern':'job','g-seoulsudang':'job','g-future':'money','g-eitc':'money','g-smetax':'money','g-hrd':'edu','g-artpass':'culture','g-seoulart':'culture','g-rent':'house','g-sos':'money','g-jeonse':'house','g-medi':'health','g-debt':'money'};return M[x.id]||({house:'house',study:'edu',baby:'baby',marry:'baby'}[x.cat])||(String(x.id).startsWith('sv-')?'etc':'money')}
+const CATG={house:'주거',job:'취업',money:'생활비',edu:'교육',culture:'문화',health:'건강',baby:'가족',etc:'기타'};
+function curCat(x){const M={'g-kua':'job','g-ui':'job','g-intern':'job','g-seoulsudang':'job','g-future':'money','g-eitc':'money','g-smetax':'money','g-hrd':'edu','g-artpass':'culture','g-seoulart':'culture','g-rent':'house','g-sos':'money','g-jeonse':'house','g-medi':'health','g-debt':'money'};return M[x.id]||({house:'house',study:'edu',baby:'baby',marry:'baby'}[x.cat])||(String(x.id).startsWith('sv-')?govCat({field:x.field,n:x.title+' '+(x.what||'')}):'money')}
 function govCat(s){for(const [k,v] of Object.entries(WANT))if(v[1].test((s.field||'')+' '+(s.n||'')))return k;return 'etc'}
 const short=(t,n=34)=>{t=String(t||'').replace(/^[○◦·\-\s]+/,'').replace(/\s+/g,' ');return t.length>n?t.slice(0,n-1)+'…':t};
 const VO={y:0,q:1,x:2};
@@ -595,7 +595,7 @@ function homeView(U){
  const urg=U.cur.filter(r=>r.urgent&&!r.done);if(urg.length)h+=`<h2>지금 상황에 꼭 필요한 지원</h2>`+urg.map(r=>row(r)).join('');
  if(soon.length)h+=`<h2>놓치지 마세요</h2><div class="hs">${soon.map(r=>`<button type="button" class="dcard" data-open="${esc(r.key)}"><span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘 마감'}</span><b>${esc(r.title)}</b><span>${esc(short(r.sub,26))}</span></button>`).join('')}</div>`;
  h+=`<h2>나에게 딱 맞는 혜택</h2>${top.length?top.map(r=>row(r)).join(''):`<p class="empty">${GD.st==='ok'?'맞는 혜택을 찾지 못했어요.':'혜택을 찾는 중…'}</p>`}<button type="button" class="more" data-tab="list">전체 보기 ›</button>`;
- h+=`<h2>분야별로 보기</h2><div class="tiles">${Object.keys(CATK).filter(k=>k!=='etc').map(k=>`<button type="button" class="tile" data-cat="${k}">${icon(k)}<b>${CATK[k]}</b><span>${counts[k]||0}개</span></button>`).join('')}</div>`;
+ h+=`<h2>분야별로 보기</h2><div class="tiles">${Object.keys(CATK).filter(k=>k!=='etc').map(k=>`<button type="button" class="tile" data-cat="${k}"><span class="tdot ic-${k}"></span><b>${CATK[k]}</b><span>${counts[k]||0}개</span></button>`).join('')}</div>`;
  if(fresh.length)h+=`<h2>새로 생긴 혜택</h2>`+fresh.map(r=>row(r)).join('');
  h+=`<button type="button" class="banner" id="alertset"><b>${PUSH_ON?'알림이 켜져 있어요':'마감 알림 받기'}</b><span>${PUSH_ON?'마감 전과 새 혜택이 생기면 알려 드려요':'마감 일주일 전, 하루 전에 알려 드려요'}</span></button>`;
  return h;
@@ -742,7 +742,7 @@ document.addEventListener('click',e=>{
  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;listF=null;if(tab==='list')listCat=listCat||'all';detail=null;render();scrollTo(0,0);return}
  const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
  const dn=t.closest('[data-done]');if(dn){e.preventDefault();e.stopPropagation();const id=dn.dataset.done;DONE[id]=!DONE[id];save();render();return}
- const gd=t.closest('[data-gdone]');if(gd){e.preventDefault();e.stopPropagation();const id=gd.dataset.gdone,k='sv-'+id;if(DONE[k])DONE[k]=false;else{const s=GD.list.find(x=>x.id===id);if(s&&!SAVED[id])SAVED[id]={id:s.id,n:s.n,sum:s.sum,benefit:s.benefit,due:s.due,how:s.how,org:s.org,url:s.url};DONE[k]=true}save();render();return}
+ const gd=t.closest('[data-gdone]');if(gd){e.preventDefault();e.stopPropagation();const id=gd.dataset.gdone,k='sv-'+id;if(DONE[k])DONE[k]=false;else{const s=GD.list.find(x=>x.id===id);if(s&&!SAVED[id])SAVED[id]={id:s.id,field:s.field,n:s.n,sum:s.sum,benefit:s.benefit,due:s.due,how:s.how,org:s.org,url:s.url};DONE[k]=true}save();render();return}
  const ic=t.closest('[data-ics]');if(ic){const x=items().find(y=>y.id===ic.dataset.ics);if(x)openIcs([x]);return}
  if(t.closest('#calall')){openIcs(items().filter(x=>!x.done&&x.date&&diff(x.date)>=0));return}
  if(t.closest('#push')){pushOn();return}
@@ -750,7 +750,7 @@ document.addEventListener('click',e=>{
  if(t.closest('#policy')){sheet={policy:true};renderSheet();return}
  if(t.closest('#resetall')){sheet={reset:true};renderSheet();return}
  if(t.closest('#doreset')){try{localStorage.removeItem('pl1');localStorage.removeItem('push_on')}catch(e){}P={...P0};DONE={};DOCS={};SAVED={};MATCH=null;sheet=null;view='onb';si=0;render();scrollTo(0,0);return}
- const sv=t.closest('[data-save]');if(sv){const id=sv.dataset.save;if(SAVED[id])delete SAVED[id];else{const s=GD.list.find(x=>x.id===id);if(s)SAVED[id]={id:s.id,n:s.n,sum:s.sum,benefit:s.benefit,due:s.due,how:s.how,org:s.org,url:s.url}}save();render();return}
+ const sv=t.closest('[data-save]');if(sv){const id=sv.dataset.save;if(SAVED[id])delete SAVED[id];else{const s=GD.list.find(x=>x.id===id);if(s)SAVED[id]={id:s.id,field:s.field,n:s.n,sum:s.sum,benefit:s.benefit,due:s.due,how:s.how,org:s.org,url:s.url}}save();render();return}
  if(t.id==='more'){GD.show+=10;renderGov();return}
  const ed=t.closest('[data-edit]');if(ed){sheet={r:{...R.find(r=>r.id===ed.dataset.edit)}};renderSheet();return}
  if(t.dataset.close&&t===t.closest('.sheetbg')){sheet=null;renderSheet();return}
