@@ -95,7 +95,7 @@ details.it summary::-webkit-details-marker{display:none}
 .ti-more{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Ccircle cx='19' cy='12' r='2.5'/%3E%3C/svg%3E")}
 .hcard{border-radius:24px;background:var(--gray);padding:20px 18px 16px;margin:4px 0 6px}
 .hcard small{color:var(--sub);font-size:14px}.hcard strong{display:block;font-size:22px;line-height:1.3;margin:6px 0 14px}.hcard em{font-style:normal;font-size:clamp(34px,10vw,42px);color:var(--blue)}
-.hstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.hstat span{background:var(--bg);border-radius:14px;padding:10px;font-size:12.5px;color:var(--sub);text-align:center}.hstat b{display:block;font-size:20px;color:var(--ink)}
+.hstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.hstat button{background:var(--bg);border:0;border-radius:14px;padding:10px 6px;font:inherit;font-size:12.5px;color:var(--sub);text-align:center;cursor:pointer;position:relative}.hstat button:active{transform:scale(.97);background:#e9edf3}.hstat button::after{content:'›';position:absolute;right:8px;top:8px;font-size:14px;color:#b0b8c1}.lfbar{display:flex;align-items:center;gap:8px;background:#e8f0ff;color:var(--blue,#3a6df0);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:14px}.lfbar b{flex:1}.lfbar button{border:0;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}.hstat b{display:block;font-size:20px;color:var(--ink)}
 .hcard .btn{width:100%;height:50px}
 .hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -22px;padding-inline:22px}
 .dcard{flex:none;width:170px;scroll-snap-align:start;text-align:start;border:0;border-radius:18px;background:var(--gray);color:var(--ink);padding:14px;cursor:pointer}
@@ -546,7 +546,7 @@ function admin(){
  <button type="button" class="add" style="color:var(--sub);border-style:solid" id="resetrules">예시 제도로 되돌리기</button>`;
 }
 /* ===== 토스식 앱 화면: 홈 · 혜택 · 내 일정 · 더보기 ===== */
-let tab='home',detail=null,listCat='all',listShow=15;
+let tab='home',detail=null,listCat='all',listShow=15,listF=null;
 const CATK={house:'주거',job:'취업',money:'생활비·자산',edu:'교육',culture:'문화',health:'건강',baby:'결혼·출산',etc:'기타'};
 const CATG={house:'주',job:'취',money:'돈',edu:'교',culture:'문',health:'건',baby:'가',etc:'+'};
 function curCat(x){const M={'g-kua':'job','g-ui':'job','g-intern':'job','g-seoulsudang':'job','g-future':'money','g-eitc':'money','g-smetax':'money','g-hrd':'edu','g-artpass':'culture','g-seoulart':'culture','g-rent':'house'};return M[x.id]||({house:'house',study:'edu',baby:'baby',marry:'baby'}[x.cat])||(String(x.id).startsWith('sv-')?'etc':'money')}
@@ -558,6 +558,7 @@ function unified(){
  const gov=(MATCH||[]).filter(m=>!SAVED[m.s.id]).map(m=>({key:'g:'+m.s.id,kind:'g',m,title:m.s.n,sub:short(m.s.benefit||m.s.sum,40),cat:govCat(m.s),v:verdict(m.cs),date:null,done:!!DONE['sv-'+m.s.id],sc:m.sc,fresh:m.why.includes('새로 생긴 혜택'),local:m.why.includes('우리 동네 혜택')}));
  return {cur,gov,all:[...cur,...gov]};
 }
+const LF={soon:{t:'이번 달 마감',f:r=>r.kind==='c'&&!r.done&&r.date&&diff(r.date)>=0&&diff(r.date)<=30},done:{t:'신청 완료',f:r=>r.done},local:{t:'우리 동네 혜택',f:r=>r.local}};
 const ranked=L=>[...L].sort((a,b)=>VO[a.v.c]-VO[b.v.c]||b.sc-a.sc);
 function icon(cat){return `<span class="ic ic-${cat}" aria-hidden="true">${CATG[cat]}</span>`}
 function row(r,opt={}){
@@ -572,7 +573,7 @@ function homeView(U){
  const fresh=U.gov.filter(r=>r.fresh).slice(0,3),top=ranked(U.all.filter(r=>!r.done&&r.v.c!=='x')).slice(0,4);
  let h=`<div class="hcard"><small>${esc(P.sido)}${P.sgg&&P.sgg!==P.sido?' '+esc(P.sgg):''} · 만 ${ag}세 · ${({student:'대학생',job:'구직자',worker:'직장인',self:'프리랜서'}[P.status]||'청년')}</small>
   <strong>받을 수 있는 혜택<br><em>${GD.st==='ok'?ok.length.toLocaleString():'…'}개</em></strong>
-  <div class="hstat"><span><b>${soon.filter(r=>diff(r.date)<=30).length}</b>이번 달 마감</span><span><b>${dn}</b>신청 완료</span><span><b>${U.gov.filter(r=>r.local).length}</b>우리 동네</span></div>
+  <div class="hstat">${['soon','done','local'].map(k=>`<button type="button" data-lf="${k}"><b>${U.all.filter(LF[k].f).length}</b>${k==='local'?'우리 동네':LF[k].t}</button>`).join('')}</div>
   <button type="button" class="btn" data-tab="list">내 혜택 전체 보기</button></div>`;
  if(ag!==null&&(ag<19||ag>39))h+=`<div class="info o">만 ${ag}세는 청년 혜택 대상 나이를 벗어날 수 있어요.</div>`;
  if(soon.length)h+=`<h2>놓치지 마세요</h2><div class="hs">${soon.map(r=>`<button type="button" class="dcard" data-open="${esc(r.key)}"><span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘 마감'}</span><b>${esc(r.title)}</b><span>${esc(short(r.sub,26))}</span></button>`).join('')}</div>`;
@@ -582,12 +583,13 @@ function homeView(U){
  h+=`<button type="button" class="banner" id="alertset"><b>${PUSH_ON?'알림이 켜져 있어요':'마감 알림 받기'}</b><span>${PUSH_ON?'마감 전과 새 혜택이 생기면 알려 드려요':'마감 일주일 전, 하루 전에 알려 드려요'}</span></button>`;
  return h;
 }
+function listRows(U){const q=GD.q.trim(),L=U.all.filter(r=>(!listF||LF[listF].f(r))&&(listCat==='all'||r.cat===listCat)&&(!q||(r.title+r.sub+(r.m?r.m.s.org+r.m.s.sum:'')).includes(q)));return listF==='soon'?L.sort((a,b)=>a.date-b.date):ranked(L)}
 function listView(U){
- const q=GD.q.trim(),L=ranked(U.all.filter(r=>(listCat==='all'||r.cat===listCat)&&(!q||(r.title+r.sub+(r.m?r.m.s.org+r.m.s.sum:'')).includes(q))));
- return `<input type="text" id="gq" placeholder="혜택 검색 (예: 월세, 교통비, 자격증)" value="${esc(GD.q)}" autocomplete="off">
+ const q=GD.q.trim(),L=listRows(U);
+ return `${listF?`<div class="lfbar"><b>${LF[listF].t}만 보는 중</b><button type="button" data-lf="">전체 보기</button></div>`:''}<input type="text" id="gq" placeholder="혜택 검색 (예: 월세, 교통비, 자격증)" value="${esc(GD.q)}" autocomplete="off">
  <div class="filters">${[['all','전체'],...Object.entries(CATK)].map(([k,t])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${listCat===k}">${t}</button>`).join('')}</div>
  <p class="cnt">${GD.st==='ok'?`${L.length.toLocaleString()}개 · 받을 수 있는 것부터`:'정부 혜택 1만여 개에서 찾는 중…'}</p>
- <div id="rows">${L.slice(0,listShow).map(r=>row(r)).join('')||'<p class="empty">찾는 혜택이 없어요.</p>'}</div>
+ <div id="rows">${L.slice(0,listShow).map(r=>row(r)).join('')||`<p class="empty">${listF==='done'?'아직 신청 완료한 혜택이 없어요.<br>신청한 뒤 오른쪽 동그라미를 눌러 체크하세요.':listF==='soon'?'30일 안에 마감되는 혜택이 없어요.':listF==='local'?'우리 동네 혜택을 찾지 못했어요.':'찾는 혜택이 없어요.'}</p>`}</div>
  ${L.length>listShow?`<button type="button" class="more" id="listmore">더 보기 (${(L.length-listShow).toLocaleString()}개)</button>`:''}
  ${GD.st==='err'?`<div class="info">정부 혜택 데이터는 앱 주소(github.io)에서 열 때 불러와요.</div>`:''}`;
 }
@@ -693,7 +695,7 @@ function renderSheet(){
 const $=id=>document.getElementById(id);
 const bind={'f-sgg':'sgg','f-birth':'birth','f-co':'co','f-join':'join','f-sal':'sal','f-sido':'sido','f-mdate':'mdate','f-due':'due','f-kb':'kbirth','f-kids':'kids'};
 document.addEventListener('input',e=>{
- if(e.target.id==='gq'){GD.q=e.target.value;listShow=15;const m=document.getElementById('main');const U=unified(),q=GD.q.trim(),L=ranked(U.all.filter(r=>(listCat==='all'||r.cat===listCat)&&(!q||(r.title+r.sub+(r.m?r.m.s.org+r.m.s.sum:'')).includes(q))));document.getElementById('rows').innerHTML=L.slice(0,listShow).map(r=>row(r)).join('')||'<p class="empty">찾는 혜택이 없어요.</p>';const c=m.querySelector('.cnt');if(c)c.textContent=`${L.length.toLocaleString()}개 · 받을 수 있는 것부터`;const lm=document.getElementById('listmore');if(lm)lm.style.display=L.length>listShow?'':'none';return}
+ if(e.target.id==='gq'){GD.q=e.target.value;listShow=15;const m=document.getElementById('main');const U=unified(),L=listRows(U);document.getElementById('rows').innerHTML=L.slice(0,listShow).map(r=>row(r)).join('')||'<p class="empty">찾는 혜택이 없어요.</p>';const c=m.querySelector('.cnt');if(c)c.textContent=`${L.length.toLocaleString()}개 · 받을 수 있는 것부터`;const lm=document.getElementById('listmore');if(lm)lm.style.display=L.length>listShow?'':'none';return}
  const k=bind[e.target.id];if(!k)return;
  P[k]=e.target.value;save();
  if(k==='sal'){const h=$('salh');if(h)h.textContent=P.sal?`월 약 ${Math.round(P.sal/12).toLocaleString()}만 원`:''}
@@ -711,13 +713,14 @@ document.addEventListener('click',e=>{
  const t=e.target;
  const op=t.closest('[data-open]');if(op){detail=op.dataset.open;render();scrollTo(0,0);return}
  if(t.closest('#dback')){detail=null;render();return}
+ const lf=t.closest('[data-lf]');if(lf){listF=lf.dataset.lf||null;listCat='all';listShow=15;tab='list';detail=null;render();scrollTo(0,0);return}
  const ct=t.closest('[data-cat]');if(ct){listCat=ct.dataset.cat;listShow=15;tab='list';detail=null;render();if(!ct.classList.contains('chip'))scrollTo(0,0);return}
  if(t.closest('#listmore')){listShow+=15;render();return}
  if(t.closest('#alertset')){sheet={alert:true};renderSheet();return}
  if(t.closest('#calall2')){openIcs(items().filter(x=>!x.done&&x.date&&diff(x.date)>=0));return}
  const o=t.closest('.opt[data-k]');if(o){if(o.dataset.k==='status'&&P.status!==o.dataset.v)P.sub='';P[o.dataset.k]=o.dataset.v;if(o.dataset.k==='baby'&&o.dataset.v==='none'){P.who='';P.due='';P.kbirth=''}save();render();return}
  const mu=t.closest('[data-multi]');if(mu){const k=mu.dataset.multi,v=mu.dataset.v;let c=Array.isArray(P[k])?[...P[k]]:[];if(v==='none')c=c.includes('none')?[]:['none'];else{c=c.filter(x=>x!=='none');c=c.includes(v)?c.filter(x=>x!==v):[...c,v]}P[k]=c;save();render();return}
- const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;if(tab==='list')listCat=listCat||'all';detail=null;render();scrollTo(0,0);return}
+ const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;listF=null;if(tab==='list')listCat=listCat||'all';detail=null;render();scrollTo(0,0);return}
  const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
  const dn=t.closest('[data-done]');if(dn){e.preventDefault();e.stopPropagation();const id=dn.dataset.done;DONE[id]=!DONE[id];save();render();return}
  const gd=t.closest('[data-gdone]');if(gd){e.preventDefault();e.stopPropagation();const id=gd.dataset.gdone,k='sv-'+id;if(DONE[k])DONE[k]=false;else{const s=GD.list.find(x=>x.id===id);if(s&&!SAVED[id])SAVED[id]={id:s.id,n:s.n,sum:s.sum,benefit:s.benefit,due:s.due,how:s.how,org:s.org,url:s.url};DONE[k]=true}save();render();return}
