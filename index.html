@@ -108,7 +108,7 @@ details.it summary::-webkit-details-marker{display:none}
 .ic{flex:none;width:44px;height:40px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:-.3px;white-space:nowrap}
 .ic-house{background:light-dark(#e8efff,#1c2847);color:var(--blue)}.ic-job{background:light-dark(#e3f6ef,#14302a);color:var(--grn)}.ic-money{background:light-dark(#fff3e3,#33240f);color:var(--org)}.ic-edu{background:light-dark(#f1e8ff,#2a1f40);color:light-dark(#7b4fd6,#b293ff)}.ic-culture{background:light-dark(#ffe8ef,#3a1c26);color:light-dark(#d6336c,#ff7aa5)}.ic-health{background:light-dark(#e6f7fb,#13303a);color:light-dark(#0b8aa6,#4fd0ea)}.ic-baby{background:light-dark(#fff0e6,#3a2516);color:light-dark(#d9620b,#ffa063)}.ic-etc{background:var(--gray);color:var(--sub)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:0;border-radius:18px;background:var(--gray);color:var(--ink);padding:14px 12px;cursor:pointer;text-align:start}.tile b{font-size:15px}.tdot{width:28px;height:6px;border-radius:3px}.tile span{font-size:13px;color:var(--sub)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:0;border-radius:18px;background:var(--gray);color:var(--ink);padding:14px 12px;cursor:pointer;text-align:start}.tile b{font-size:15px}.tdot{width:28px;height:6px;border-radius:3px}.skel{color:var(--sub);font-size:.6em;animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{opacity:.4}}.money{margin:4px 0 12px;font-size:14.5px}.money b{color:var(--blue,#3a6df0)}.money small{display:block;color:var(--sub);font-size:12px;margin-top:2px}.chkmore{display:block;border:0;background:none;padding:0 0 12px;font:inherit;font-size:13.5px;color:var(--sub);cursor:pointer}.seg{display:flex;gap:6px;margin:8px 0 10px}.seg button{flex:1;border:1px solid var(--line,#e5e8eb);background:var(--bg,#fff);border-radius:10px;padding:9px 6px;font:inherit;font-size:13.5px;color:var(--sub);cursor:pointer}.seg button[aria-pressed=true]{border-color:var(--blue,#3a6df0);color:var(--blue,#3a6df0);font-weight:700;background:light-dark(#eef3ff,#1c2847)}.res{margin:18px 0 6px;padding:14px;border-radius:14px;background:var(--gray)}.res b{font-size:14.5px}.asof{font-size:12.5px;color:var(--sub);margin-top:16px;line-height:1.5}.tile span{font-size:13px;color:var(--sub)}
 .more{display:block;width:100%;min-height:48px;border:0;background:none;color:var(--sub);font-size:15px;font-weight:500;cursor:pointer}
 .banner{display:block;width:100%;text-align:start;border:0;border-radius:18px;background:var(--bluet);color:var(--ink);padding:16px 18px;margin-top:24px;cursor:pointer}.banner b{display:block;font-size:16px;color:var(--blue)}.banner span{font-size:14px;color:var(--sub)}
 .cnt{font-size:14px;color:var(--sub);margin:12px 0 0}
@@ -161,10 +161,10 @@ details.it summary::-webkit-details-marker{display:none}
 {
 const T0=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const Y=T0.getFullYear();
-const P0={birth:'',co:'예시 주식회사',size:'',join:'',sal:'',sido:'',home:'',marry:'',mdate:'',baby:'',who:'',due:'',kbirth:'',kids:'0',study:'',sgg:'',status:'',sub:'',gender:'',sp:[],want:[],hh:'',hhinc:'',crisis:[]};
-const SIDO=['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
+const P0={birth:'',co:'예시 주식회사',size:'',join:'',sal:'',sido:'',home:'',marry:'',mdate:'',baby:'',who:'',due:'',kbirth:'',kids:'0',study:'',sgg:'',status:'',sub:'',gender:'',sp:[],want:[],hh:'',hhinc:'',crisis:[],full:false};
+const SIDO=['서울특별시','부산광역시','대구광역시','인천광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전남광주통합특별시','경상북도','경상남도','제주특별자치도'];
 const CAP=['서울특별시','경기도','인천광역시'];
-const SGG={'서울특별시':'종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구'.split(' '),'부산광역시':'중구 서구 동구 영도구 부산진구 동래구 남구 북구 해운대구 사하구 금정구 강서구 연제구 수영구 사상구 기장군'.split(' '),'대구광역시':'중구 동구 서구 남구 북구 수성구 달서구 달성군 군위군'.split(' '),'인천광역시':'제물포구 영종구 미추홀구 연수구 남동구 부평구 계양구 서구 검단구 강화군 옹진군'.split(' '),'광주광역시':'동구 서구 남구 북구 광산구'.split(' '),'대전광역시':'동구 중구 서구 유성구 대덕구'.split(' '),'울산광역시':'중구 남구 동구 북구 울주군'.split(' '),'세종특별자치시':'세종특별자치시'.split(' '),'경기도':'수원시 성남시 의정부시 안양시 부천시 광명시 평택시 동두천시 안산시 고양시 과천시 구리시 남양주시 오산시 시흥시 군포시 의왕시 하남시 용인시 파주시 이천시 안성시 김포시 화성시 광주시 양주시 포천시 여주시 연천군 가평군 양평군'.split(' '),'강원특별자치도':'춘천시 원주시 강릉시 동해시 태백시 속초시 삼척시 홍천군 횡성군 영월군 평창군 정선군 철원군 화천군 양구군 인제군 고성군 양양군'.split(' '),'충청북도':'청주시 충주시 제천시 보은군 옥천군 영동군 증평군 진천군 괴산군 음성군 단양군'.split(' '),'충청남도':'천안시 공주시 보령시 아산시 서산시 논산시 계룡시 당진시 금산군 부여군 서천군 청양군 홍성군 예산군 태안군'.split(' '),'전북특별자치도':'전주시 군산시 익산시 정읍시 남원시 김제시 완주군 진안군 무주군 장수군 임실군 순창군 고창군 부안군'.split(' '),'전라남도':'목포시 여수시 순천시 나주시 광양시 담양군 곡성군 구례군 고흥군 보성군 화순군 장흥군 강진군 해남군 영암군 무안군 함평군 영광군 장성군 완도군 진도군 신안군'.split(' '),'경상북도':'포항시 경주시 김천시 안동시 구미시 영주시 영천시 상주시 문경시 경산시 의성군 청송군 영양군 영덕군 청도군 고령군 성주군 칠곡군 예천군 봉화군 울진군 울릉군'.split(' '),'경상남도':'창원시 진주시 통영시 사천시 김해시 밀양시 거제시 양산시 의령군 함안군 창녕군 고성군 남해군 하동군 산청군 함양군 거창군 합천군'.split(' '),'제주특별자치도':'제주시 서귀포시'.split(' ')};
+const SGG={'서울특별시':'종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구'.split(' '),'부산광역시':'중구 서구 동구 영도구 부산진구 동래구 남구 북구 해운대구 사하구 금정구 강서구 연제구 수영구 사상구 기장군'.split(' '),'대구광역시':'중구 동구 서구 남구 북구 수성구 달서구 달성군 군위군'.split(' '),'인천광역시':'제물포구 영종구 미추홀구 연수구 남동구 부평구 계양구 서구 검단구 강화군 옹진군'.split(' '),'대전광역시':'동구 중구 서구 유성구 대덕구'.split(' '),'울산광역시':'중구 남구 동구 북구 울주군'.split(' '),'세종특별자치시':'세종특별자치시'.split(' '),'경기도':'수원시 성남시 의정부시 안양시 부천시 광명시 평택시 동두천시 안산시 고양시 과천시 구리시 남양주시 오산시 시흥시 군포시 의왕시 하남시 용인시 파주시 이천시 안성시 김포시 화성시 광주시 양주시 포천시 여주시 연천군 가평군 양평군'.split(' '),'강원특별자치도':'춘천시 원주시 강릉시 동해시 태백시 속초시 삼척시 홍천군 횡성군 영월군 평창군 정선군 철원군 화천군 양구군 인제군 고성군 양양군'.split(' '),'충청북도':'청주시 충주시 제천시 보은군 옥천군 영동군 증평군 진천군 괴산군 음성군 단양군'.split(' '),'충청남도':'천안시 공주시 보령시 아산시 서산시 논산시 계룡시 당진시 금산군 부여군 서천군 청양군 홍성군 예산군 태안군'.split(' '),'전북특별자치도':'전주시 군산시 익산시 정읍시 남원시 김제시 완주군 진안군 무주군 장수군 임실군 순창군 고창군 부안군'.split(' '),'전남광주통합특별시':'동구 서구 남구 북구 광산구 목포시 여수시 순천시 나주시 광양시 담양군 곡성군 구례군 고흥군 보성군 화순군 장흥군 강진군 해남군 영암군 무안군 함평군 영광군 장성군 완도군 진도군 신안군'.split(' '),'경상북도':'포항시 경주시 김천시 안동시 구미시 영주시 영천시 상주시 문경시 경산시 의성군 청송군 영양군 영덕군 청도군 고령군 성주군 칠곡군 예천군 봉화군 울진군 울릉군'.split(' '),'경상남도':'창원시 진주시 통영시 사천시 김해시 밀양시 거제시 양산시 의령군 함안군 창녕군 고성군 남해군 하동군 산청군 함양군 거창군 합천군'.split(' '),'제주특별자치도':'제주시 서귀포시'.split(' ')};
 
 const L={work24:'https://www.work24.go.kr',bokjiro:'https://www.bokjiro.go.kr',hometax:'https://www.hometax.go.kr',kinfa:'https://www.kinfa.or.kr',nhuf:'https://nhuf.molit.go.kr',gov:'https://www.gov.kr',voucher:'https://www.voucher.go.kr'};
 const CAT={start:'청년 기본',house:'주거',marry:'결혼',baby:'임신·출산·육아',study:'학업·자기계발'};
@@ -180,9 +180,11 @@ const DEF_RULES=[
  {id:'c7',cat:'baby',title:'사내 어린이집 입소 신청',amt:'만 0~5세 자녀',anchor:'due',offset:90,cond:'all',docs:'입소신청서, 가족관계증명서',contact:'사내 어린이집',note:'대기가 길어서 출산 후 바로 대기 신청하는 게 좋아요.'},
  {id:'c8',cat:'study',title:'대학원 학자금 지원',amt:'학기당 등록금의 50%',anchor:'sem',offset:-30,cond:'tenure1',docs:'합격증 또는 재학증명서, 등록금 고지서, 학업계획서',contact:'인사팀 학자금 담당',note:'학기 시작 30일 전까지 사전 승인을 받아야 해요. 승인 없이 입학하면 지원이 안 돼요.'}];
 
-let P={...P0},R=DEF_RULES.map(r=>({...r})),DONE={},DOCS={},SAVED={};
-try{const s=JSON.parse(localStorage.getItem('pl1')||'null');if(s){P={...P,...s.P};R=s.R||R;DONE=s.DONE||{};DOCS=s.DOCS||{};SAVED=s.SAVED||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem('pl1',JSON.stringify({P,R,DONE,DOCS,SAVED}))}catch(e){}};
+let P={...P0},R=DEF_RULES.map(r=>({...r})),DONE={},DOCS={},SAVED={},RES={};
+try{const s=JSON.parse(localStorage.getItem('pl1')||'null');if(s){P={...P,...s.P};R=s.R||R;DONE=s.DONE||{};DOCS=s.DOCS||{};SAVED=s.SAVED||{};RES=s.RES||{}}}catch(e){}
+if(['광주광역시','전라남도'].includes(P.sido))P.sido='전남광주통합특별시';
+if(P.birth&&P.sal!==''&&P.sal!=null)P.full=true;
+const save=()=>{try{localStorage.setItem('pl1',JSON.stringify({P,R,DONE,DOCS,SAVED,RES}))}catch(e){}};
 const d=s=>{if(!s)return null;const x=new Date(s+'T00:00:00');return isNaN(x)?null:x};
 const add=(x,n)=>{const z=new Date(x);z.setDate(z.getDate()+n);return z};
 const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
@@ -310,8 +312,42 @@ const T_GROUP=['JA0301','JA0302','JA0303','JA0313','JA0314','JA0315','JA0316','J
 const H_GROUP=['JA0401','JA0402','JA0403','JA0404','JA0410','JA0411','JA0412','JA0413','JA0414'];
 const INC=['JA0201','JA0202','JA0203','JA0204','JA0205'];
 const MED=[0,2564238,4199292,5359036,6494738,7556719,8555952];
-const SHORT={서울특별시:'서울',부산광역시:'부산',대구광역시:'대구',인천광역시:'인천',광주광역시:'광주',대전광역시:'대전',울산광역시:'울산',세종특별자치시:'세종',경기도:'경기',강원특별자치도:'강원',충청북도:'충북',충청남도:'충남',전북특별자치도:'전북',전라남도:'전남',경상북도:'경북',경상남도:'경남',제주특별자치도:'제주'};
+const SLUG={'서울특별시':'seoul','부산광역시':'busan','대구광역시':'daegu','인천광역시':'incheon','대전광역시':'daejeon','울산광역시':'ulsan','세종특별자치시':'sejong','경기도':'gyeonggi','강원특별자치도':'gangwon','충청북도':'chungbuk','충청남도':'chungnam','전북특별자치도':'jeonbuk','전남광주통합특별시':'jngj','경상북도':'gyeongbuk','경상남도':'gyeongnam','제주특별자치도':'jeju'};
+const SHORT={'전남광주통합특별시':'전남광주',서울특별시:'서울',부산광역시:'부산',대구광역시:'대구',인천광역시:'인천',광주광역시:'광주',대전광역시:'대전',울산광역시:'울산',세종특별자치시:'세종',경기도:'경기',강원특별자치도:'강원',충청북도:'충북',충청남도:'충남',전북특별자치도:'전북',전라남도:'전남',경상북도:'경북',경상남도:'경남',제주특별자치도:'제주'};
 function hhHelp(){const n=+P.hh;if(!n)return '혼자 살면 1명이에요. 부모님과 같이 살면 부모님까지 세요.';const m=Math.round(MED[Math.min(n,6)]/1e4);if(P.hhinc===''||P.hhinc==null)return `${n}인 가구 기준중위소득은 월 ${m.toLocaleString()}만 원이에요 (2026년).`;return `기준중위소득의 약 ${Math.round(P.hhinc/m*100)}%예요 (${n}인 가구 월 ${m.toLocaleString()}만 원 기준).`}
+
+/* 신청 기한 글자에서 날짜 읽기: 이번 회차 마감일, 다음 회차 시작일 */
+function parseDue(t){
+ t=String(t||'');if(!/\d/.test(t))return null;
+ const Y=T0.getFullYear(),R=[],hasRange=/[~∼〜-]\s*(20\d{2}|\d{1,2}\s*[.월])/.test(t)||/~|∼|〜/.test(t),until=/까지|마감/.test(t);
+ const re=/(?:(20\d{2})\s*[.\-\/년]\s*)?(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*(일|\.)?/g;let m,lastY=null,ds=[];
+ while((m=re.exec(t))){const hasY=!!m[1];if(!hasY&&!m[4])continue;const y=hasY?+m[1]:lastY;const mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>31)continue;if(hasY)lastY=y;ds.push({y,mo,d})}
+ if(!ds.length||(!hasRange&&!until))return null;
+ const yearly=ds.every(x=>x.y==null);
+ const mk=(x,y)=>new Date(x.y??y,x.mo-1,x.d);
+ if(hasRange){for(let i=0;i+1<ds.length;i+=2)R.push([ds[i],ds[i+1]])}else R.push([null,ds[ds.length-1]]);
+ let best=null,lastEnd=null;
+ for(const [a,b] of R){
+  let y=yearly?Y:(b.y??a?.y);if(y==null)continue;
+  let st=a?mk(a,y):null,en=mk(b,y);if(st&&en<st)en=new Date(en.getFullYear()+1,en.getMonth(),en.getDate());
+  if(yearly&&en<T0){st=st&&new Date(st.getFullYear()+1,st.getMonth(),st.getDate());en=new Date(en.getFullYear()+1,en.getMonth(),en.getDate())}
+  if(en>=T0){if(!best||en<best.end)best={start:st,end:en}}else if(!lastEnd||en>lastEnd)lastEnd=en;
+ }
+ if(best){const up=best.start&&best.start>T0;return{active:!up,upcoming:up,start:best.start,end:best.end,yearly}}
+ if(lastEnd&&diff(lastEnd)>-400)return{ended:true,end:lastEnd};
+ return null;
+}
+/* 혜택 글에 적힌 금액(만 원)을 대략 읽기 — 대출·감면·소득 기준은 빼요 */
+function amountOf(t){
+ t=String(t||'');if(/대출|융자|보증금|보증|이자|금리|감면|할인/.test(t))return 0;
+ let best=0;const re=/([\d,]+(?:\.\d+)?)\s*(억|천만|백만|만)\s*원/g;let m;
+ while((m=re.exec(t))){const after=t.slice(re.lastIndex,re.lastIndex+4),before=t.slice(Math.max(0,m.index-6),m.index);
+  if(/이하|미만|이상|초과|한도 내/.test(after)||/소득|급여|재산|자산|연봉/.test(before))continue;
+  let v=parseFloat(m[1].replace(/,/g,''));v*=m[2]==='억'?10000:m[2]==='천만'?1000:m[2]==='백만'?100:1;
+  if(/월\s*(최대\s*)?$/.test(before)||/매월|월\s*\d/.test(before)){const mm=t.slice(re.lastIndex,re.lastIndex+30).match(/(\d{1,2})\s*개월/);v*=mm?Math.min(+mm[1],12):12}
+  if(v>best)best=v}
+ return Math.min(Math.round(best),2000);
+}
 function myCodes(){
  const kidsN=(+P.kids||0)+(P.baby==='kid'?1:0);
  const size=+P.hh||1+(P.marry==='married'?1:0)+kidsN;
@@ -332,10 +368,12 @@ function myCodes(){
 }
 function orgSido(org){
  org=(org||'').replace(/\s+/g,'');
+ for(const a of ['전남광주통합특별시','전남광주특별시','광주광역시','전라남도'])if(org.startsWith(a))return ['전남광주통합특별시',org.slice(a.length).replace(/^(통합특별시|특별시)/,'')];
  for(const f of SIDO){const sh=SHORT[f];if(org.startsWith(f))return [f,org.slice(f.length)];if(org.startsWith(sh)&&!(sh==='광주'&&org.startsWith('광주시')))return [f,org.slice(sh.length).replace(/^(특별시|광역시|특별자치시|특별자치도|도)/,'')]}
  return null;
 }
 function regionOK(s){
+ if(s.rg!==undefined){if(s.lx)return null;if(!s.rg)return true;if(s.rg!==SLUG[P.sido])return false;if(!s.sg)return true;if(!P.sgg||P.sgg===P.sido)return null;return s.sg===P.sgg}
  const hit=orgSido(s.org),local=/시도|시군구|지방|지자체|자치/.test(s.orgType||'');
  if(!hit)return local?null:true;
  if(!P.sido)return null;
@@ -350,7 +388,7 @@ function matchAll(){
  const u=myCodes(),out=[],CRX=(Array.isArray(P.crisis)?P.crisis:[]).filter(k=>k!=='none');
  for(const s of GD.list){
   const C=new Set(s.c);let sure=true;const why=[],cs=[];
-  const r=regionOK(s);if(r===false)continue;if(r===null){if(orgSido(s.org)&&P.sido)continue;sure=false;cs.push(ck(null,'사는 지역이 대상인지'))}
+  const r=regionOK(s);if(r===false)continue;if(r===null){if((s.rg||orgSido(s.org))&&P.sido)continue;sure=false;cs.push(ck(null,'사는 지역이 대상인지'))}
   if(s.age){if(u.age==null)sure=false;else if(u.age<s.age[0]||u.age>s.age[1])continue;else if(s.age[0]>0||s.age[1]<100)cs.push(ck(true,`만 ${u.age}세 → ${s.age[0]}~${s.age[1]}세 대상`))}
   if(INC.some(k=>C.has(k))&&!INC.every(k=>C.has(k))){if(!u.inc)sure=false;else if(!C.has(u.inc))continue;else cs.push(ck(true,`가구 소득 중위 약 ${u.pct??'50 이하'}% → 소득 기준 충족 (대략)`))}
   const sT=T_GROUP.filter(k=>C.has(k));if(sT.length&&sT.length<T_GROUP.length){if(!u.t.some(k=>C.has(k)))continue;cs.push(ck(true,({JA0320:'대학생',JA0327:'구직자·실업자',JA0326:'직장인',JA0313:'농업인',JA0314:'어업인',JA0315:'축산업인',JA0316:'임업인',JA0322:'직업 무관',JA0330:'질병·질환자',JA0328:'등록 장애인',JA0329:'국가유공자',JA0302:'임신 중',JA0303:'출산·입양'})[u.t.find(k=>C.has(k))]+' 대상'))}
@@ -358,7 +396,7 @@ function matchAll(){
   if(C.has('JA0101')!==C.has('JA0102')){const need=C.has('JA0101')?'m':'f';if(P.gender===need)cs.push(ck(true,need==='m'?'남성 대상':'여성 대상'));else if(P.gender==='m'||P.gender==='f')continue;else{sure=false;cs.push(ck(null,need==='m'?'남성 대상':'여성 대상'))}}
   let sc=0;
   if(s.age){const span=s.age[1]-s.age[0];if(s.age[1]<=39&&s.age[0]>=15)sc+=4;else if(span<=30)sc+=2}
-  if(r===true&&orgSido(s.org)){const loc=P.sgg&&(s.org||'').includes(P.sgg.replace(/(시|군|구)$/,''));sc+=loc?5:2;why.push(loc?'우리 동네 혜택':'우리 시·도 혜택');cs.push(ck(true,`${loc?P.sgg:P.sido} 주민 대상`))}
+  if(r===true&&(s.rg||orgSido(s.org))){const loc=s.rg!==undefined?!!(s.sg&&s.sg===P.sgg):P.sgg&&(s.org||'').includes(P.sgg.replace(/(시|군|구)$/,''));sc+=loc?5:2;why.push(loc?'우리 동네 혜택':'우리 시·도 혜택');cs.push(ck(true,`${loc?P.sgg:P.sido} 주민 대상`))}
   if(sT.length&&sT.length<T_GROUP.length)sc+=3;
   if(sH.length&&sH.length<H_GROUP.length)sc+=3;
   if(INC.some(k=>C.has(k))&&!INC.every(k=>C.has(k)))sc+=2;
@@ -367,9 +405,11 @@ function matchAll(){
   if(/청년/.test(s.n+s.target))sc+=3;
   if(s.reg&&diff(d(s.reg))>-14){sc+=2;why.push('새로 생긴 혜택')}
   if(!s.age&&!sT.length&&!sH.length)sc-=2;
-  if(!cs.length)cs.push(ck(true,'특별한 자격 조건 없음'));
-  cs.push(ck(null,'세부 선정 기준 (원문 확인)'));
-  out.push({s,sure,why,sc,cs});
+  const dd=s.dd;if(dd&&dd.ended)cs.push(ck(false,`이번 신청은 ${md(dd.end)}에 끝났어요 (다음 공고를 기다려야 해요)`));
+  else if(dd&&dd.active&&diff(dd.end)<=30){sc+=3;why.push(`${md(dd.end)} 마감`)}
+  if(!cs.length)cs.push(ck(null,'자격 조건이 정리돼 있지 않아요 (원문 확인)'));
+  cs.push(ck(null,'세부 선정 기준은 신청처에서 확인',true));
+  out.push({s,sure,why,sc,cs,dd});
  }
  return out.sort((a,b)=>(b.sc-a.sc)||(b.sure-a.sure)||(b.s.mod||'').localeCompare(a.s.mod||''));
 }
@@ -377,8 +417,11 @@ let MATCH=null;
 async function loadGD(){
  if(GD.st!=='idle')return;GD.st='loading';
  try{
-  const [m,l,u]=await Promise.all(['meta','services','updates'].map(n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
-  GD.meta=m;GD.list=l;GD.upd=u;GD.st='ok';MATCH=null;
+  const j=n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  const [m,u]=await Promise.all([j('meta'),j('updates').catch(()=>[])]);
+  let l;if(m.split){const sl=SLUG[P.sido];l=(await Promise.all(['r/all',...(sl?['r/'+sl]:[])].map(j))).flat()}else l=await j('services');
+  for(const x of l)x.dd=parseDue(x.due);
+  GD.meta=m;GD.list=l;GD.upd=u;GD.st='ok';GD.for=P.sido;MATCH=null;
  }catch(e){GD.st='err'}
  if(view!=='onb')render();
 }
@@ -410,7 +453,7 @@ function renderGov(){
 const canStep=st=>({prof:!!P.gender&&Array.isArray(P.sp)&&P.sp.length>0,want:true,status:!!P.status&&(!['student','job','worker','agri'].includes(P.status)||!!P.sub),crisis:true,birth:!!P.birth,company:!!P.size&&!!P.join,sal:P.sal!=='',home:!!P.home&&!!P.sido,marry:!!P.marry,baby:P.baby==='none'||(!!P.who&&(P.baby==='preg'?!!P.due:!!P.kbirth)),study:!!P.study,home2:true}[st]);
 const MISS={prof:'성별과 해당 사항을 골라 주세요. 없으면 \'해당 없음\'을 골라요.',status:'지금 상황을 골라 주세요.',birth:'생년월일을 골라 주세요.',company:'회사 규모와 입사일을 골라 주세요. 날짜 칸을 눌러 한 번 선택해 주세요.',sal:'연봉을 입력해 주세요. 없으면 0을 입력해요.',home:'사는 집 형태와 시·도를 골라 주세요.',marry:'결혼 계획을 골라 주세요.',baby:'출산하는 사람과 날짜를 골라 주세요.',study:'공부 계획을 골라 주세요.'};
 function syncInputs(){for(const [id,k] of Object.entries(bind)){const el=document.getElementById(id);if(el&&typeof el.value==='string')P[k]=el.value}save()}
-const STEPS=['birth','status','sal','home','marry','baby','prof','crisis','want','home2'];
+const STEPS=['birth','status','home','sal','marry','baby','prof','crisis','want','home2'];
 const steps=()=>STEPS.filter(x=>x!=='company');
 const isW=()=>false;
 const CRISIS={lostjob:['갑자기 일을 잃었어요','실직·해고·폐업·휴업',/실직|실업|폐업|휴업|긴급복지|구직급여/],fraud:['전세사기 피해·보증금을 못 받고 있어요','',/전세사기|전세피해|임차보증금|보증금 반환/],ill:['큰 병이나 사고로 치료 중이에요','본인 또는 가족',/의료비|질병|질환|재난적|긴급복지/],disaster:['화재·수해 같은 재난 피해를 입었어요','',/재난|재해|화재|수해|풍수해|피해복구/],debt:['빚·연체로 생활이 어려워요','',/채무|신용회복|부채|서민금융|긴급복지/],care:['아픈 가족을 돌보고 있어요','가족돌봄청년',/가족돌봄|돌봄청년|영케어러/],isolate:['집 밖에 나가기 힘들어졌어요','고립·은둔',/고립|은둔/],moved:['최근에 이사 왔어요','신규 전입',/전입/]};
@@ -449,13 +492,15 @@ function onb(){
  else{h=`<h1>다 됐어요</h1><p class="lead">${isW()?esc(P.co)+'의 회사 제도와 ':''}정부·지자체 청년 혜택을 합쳐 일정표를 만들었어요.</p>${isW()?`<div class="info"><b>회사 제도는 예시예요.</b> 지금은 가상의 「예시 주식회사」 제도가 들어 있어요. 「회사 제도」 탭에서 실제 제도로 바꿀 수 있어요.</div>`:''}<div class="info">입력한 정보는 서버로 보내지 않고 이 기기에서만 계산해요.</div>`;cta='내 일정표 보기'}
  $('top').innerHTML=`<button type="button" class="ib" id="back" ${si===0?'disabled':''} aria-label="이전">‹</button><span></span><span style="width:44px"></span><div class="bar"><i style="width:${Math.round(si/(steps().length-1)*100)}%"></i></div>`;
  $('main').innerHTML=h;
+ if(st==='home'&&!P.full)cta='내 혜택 보기';
  $('cta').innerHTML=`<button type="button" class="btn" id="next">${cta}</button>`;
+ track('onb/'+st);
  $('main').insertAdjacentHTML('beforeend','<p id="miss" class="mb" style="margin-top:14px" role="alert"></p>');
 }
 
 /* 일정표 */
 function items(){
- const sv=Object.values(SAVED).map(s=>({id:'sv-'+s.id,field:s.field||'',src:'gov',cat:'start',title:s.n,amt:s.benefit||s.sum||'',date:null,dlabel:'내가 담은 혜택'+(s.due?' · '+s.due:''),what:s.sum,where:s.how||s.org,docs:[],url:s.url,always:true}));
+ const sv=Object.values(SAVED).map(s=>({id:'sv-'+s.id,field:s.field||'',src:'gov',cat:'start',title:s.n,amt:s.benefit||s.sum||'',date:(d=>d&&d.active?d.end:null)(parseDue(s.due)),dlabel:'내가 담은 혜택'+(s.due?' · '+short(s.due,40):''),what:s.sum,where:s.how||s.org,docs:[],url:s.url,always:true}));
  return [...govItems(),...coItems(),...sv].filter(x=>active(x.cat)).map(x=>({...x,done:!!DONE[x.id],cs:x.cs||CK(x.id)}));
 }
 function dateBox(x){
@@ -465,7 +510,7 @@ function dateBox(x){
  return `<span class="dt ${cls}"><b>${md(x.date)}</b><span>${n<0?'지남':n===0?'오늘':'D-'+n}</span></span>`;
 }
 const SRC={gov:['gov','정부'],co:['co','회사'],both:['both','회사+정부']};
-const ck=(ok,t)=>({ok,t});
+const ck=(ok,t,fine)=>({ok,t,fine:!!fine});
 const HOMET={monthly:'월세',jeonse:'전세',own:'자가',parents:'부모님 집'};
 function CK(id){
  const a=ageAt(P.birth,T0),sal=+P.sal||0,AG=(x,y)=>ck(a>=x&&a<=y,`만 ${a}세 → ${x}~${y}세 대상`),SAL=(lim,lbl)=>ck(sal<=lim,`연 소득 ${won(sal)} → ${lbl||won(lim)+' 이하'}`);
@@ -499,10 +544,10 @@ function CK(id){
 }
 function verdict(cs){
  if(!cs.length)return null;
- const no=cs.filter(c=>c.ok===false).length,q=cs.filter(c=>c.ok===null).length,y=cs.length-no-q;
- if(no)return{c:'x',t:'조건이 안 맞을 수 있어요',s:`${no}가지 조건이 맞지 않아요`};
- if(!q)return{c:'y',t:'받을 수 있어요',s:`조건 ${y}가지를 모두 충족해요`};
- return{c:'q',t:'거의 확실해요',s:`조건 ${y}가지 충족 · ${q}가지만 확인하면 돼요`};
+ const no=cs.filter(c=>c.ok===false).length,q=cs.filter(c=>c.ok===null&&!c.fine).length,fine=cs.some(c=>c.fine),y=cs.filter(c=>c.ok===true).length;
+ if(no)return{c:'x',t:'조건이 안 맞아요',s:`${no}가지 조건이 맞지 않아요`};
+ if(!q&&y)return{c:'y',t:'조건이 맞아요',s:`확인된 조건 ${y}가지가 모두 맞아요${fine?' · 세부 기준은 신청처에서 최종 확인해요':''}`};
+ return{c:'q',t:'확인 필요',s:y?`조건 ${y}가지는 맞고 ${q}가지는 직접 확인해야 해요`:`${q}가지를 직접 확인해야 해요`};
 }
 function checkBox(cs){
  const v=verdict(cs);if(!v)return '';
@@ -562,7 +607,7 @@ function admin(){
  <button type="button" class="add" style="color:var(--sub);border-style:solid" id="resetrules">예시 제도로 되돌리기</button>`;
 }
 /* ===== 토스식 앱 화면: 홈 · 혜택 · 내 일정 · 더보기 ===== */
-let tab='home',detail=null,listCat='all',listShow=15,listF=null;
+let tab='home',detail=null,listCat='all',listShow=15,listF=null,listAll=false;
 const CATK={house:'주거',job:'취업',money:'생활비·자산',edu:'교육',culture:'문화',health:'건강',baby:'결혼·출산',etc:'기타'};
 const CATG={house:'주거',job:'취업',money:'생활비',edu:'교육',culture:'문화',health:'건강',baby:'가족',etc:'기타'};
 function curCat(x){const M={'g-kua':'job','g-ui':'job','g-intern':'job','g-seoulsudang':'job','g-future':'money','g-eitc':'money','g-smetax':'money','g-hrd':'edu','g-artpass':'culture','g-seoulart':'culture','g-rent':'house','g-sos':'money','g-jeonse':'house','g-medi':'health','g-debt':'money'};return M[x.id]||({house:'house',study:'edu',baby:'baby',marry:'baby'}[x.cat])||(String(x.id).startsWith('sv-')?govCat({field:x.field,n:x.title+' '+(x.what||'')}):'money')}
@@ -570,42 +615,48 @@ function govCat(s){for(const [k,v] of Object.entries(WANT))if(v[1].test((s.field
 const short=(t,n=34)=>{t=String(t||'').replace(/^[○◦·\-\s]+/,'').replace(/\s+/g,' ');return t.length>n?t.slice(0,n-1)+'…':t};
 const VO={y:0,q:1,x:2};
 function unified(){
- const cur=items().map(x=>({key:'c:'+x.id,kind:'c',x,title:x.title,sub:x.amt,cat:curCat(x),v:verdict(x.cs)||{c:'q',t:'확인 필요'},date:x.date,done:x.done,sc:x.urgent?120:100,urgent:!!x.urgent}));
- const gov=(MATCH||[]).filter(m=>!SAVED[m.s.id]).map(m=>({key:'g:'+m.s.id,kind:'g',m,title:m.s.n,sub:short(m.s.benefit||m.s.sum,40),cat:govCat(m.s),v:verdict(m.cs),date:null,done:!!DONE['sv-'+m.s.id],sc:m.sc,fresh:m.why.includes('새로 생긴 혜택'),local:m.why.includes('우리 동네 혜택')}));
+ const cur=items().map(x=>({key:'c:'+x.id,kind:'c',x,title:x.title,sub:x.amt,amt:/대출|감면|공제/.test(x.title)?0:amountOf(x.amt),cat:curCat(x),v:verdict(x.cs)||{c:'q',t:'확인 필요'},date:x.date,done:x.done,sc:x.urgent?120:100,urgent:!!x.urgent}));
+ const gov=(MATCH||[]).filter(m=>!SAVED[m.s.id]).map(m=>({key:'g:'+m.s.id,kind:'g',m,title:m.s.n,sub:short(m.s.benefit||m.s.sum,40),cat:govCat(m.s),v:verdict(m.cs),date:m.dd&&m.dd.active?m.dd.end:null,dsub:m.dd&&m.dd.upcoming?`${md(m.dd.start)}부터 신청`:'',done:!!DONE['sv-'+m.s.id],sc:m.sc,amt:amountOf(m.s.benefit),fresh:m.why.includes('새로 생긴 혜택'),local:m.why.includes('우리 동네 혜택')}));
  return {cur,gov,all:[...cur,...gov]};
 }
-const LF={soon:{t:'이번 달 마감',f:r=>r.kind==='c'&&!r.done&&r.date&&diff(r.date)>=0&&diff(r.date)<=30},done:{t:'신청 완료',f:r=>r.done},local:{t:'우리 동네 혜택',f:r=>r.local}};
+const LF={soon:{t:'이번 달 마감',f:r=>!r.done&&r.v.c!=='x'&&r.date&&diff(r.date)>=0&&diff(r.date)<=30},done:{t:'신청 완료',f:r=>r.done},check:{t:'확인 필요 혜택',f:r=>r.v.c==='q'&&r.kind!=='c'&&!r.done},local:{t:'우리 동네 혜택',f:r=>r.local}};
+const good=r=>r.v.c==='y'||(r.kind==='c'&&r.v.c!=='x');
 const ranked=L=>[...L].sort((a,b)=>VO[a.v.c]-VO[b.v.c]||b.sc-a.sc);
 function icon(cat){return `<span class="ic ic-${cat}" aria-hidden="true">${CATG[cat]}</span>`}
 function row(r,opt={}){
  const right=opt.circle?`<button type="button" class="okc" ${r.kind==='c'?`data-done="${r.x.id}"`:`data-gdone="${esc(r.m.s.id)}"`} aria-pressed="${r.done}" aria-label="${r.done?'신청 완료 취소':'신청 완료로 표시'}">✓</button>`
-  :r.date&&diff(r.date)>=0?`<span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘'}</span>`:`<span class="vchip ${r.v.c}">${r.v.c==='y'?'받을 수 있어요':r.v.c==='q'?'거의 확실':'확인 필요'}</span>`;
- return `<div class="row ${r.done?'isdone':''}"><button type="button" class="rowmain" data-open="${esc(r.key)}">${icon(r.cat)}<span class="rt"><b>${esc(r.title)}</b><span>${esc(opt.sub||r.sub||'')}</span></span></button>${right}</div>`;
+  :r.date&&diff(r.date)>=0?`<span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘'}</span>`:`<span class="vchip ${r.v.c}">${r.v.c==='y'?'조건 맞음':r.v.c==='q'?'확인 필요':'조건 안 맞음'}</span>`;
+ return `<div class="row ${r.done?'isdone':''}"><button type="button" class="rowmain" data-open="${esc(r.key)}">${icon(r.cat)}<span class="rt"><b>${esc(r.title)}</b><span>${esc(opt.sub||(r.dsub?r.dsub+' · ':'')+(r.sub||''))}</span></span></button>${right}</div>`;
 }
 function homeView(U){
- const ok=U.all.filter(r=>r.v.c!=='x'&&!r.done),soon=U.cur.filter(r=>!r.done&&r.date&&diff(r.date)>=0&&diff(r.date)<=60).sort((a,b)=>a.date-b.date);
+ const ok=U.all.filter(r=>good(r)&&!r.done),chk=U.all.filter(r=>r.v.c==='q'&&r.kind!=='c'&&!r.done),soon=U.all.filter(r=>!r.done&&r.v.c!=='x'&&r.date&&diff(r.date)>=0&&diff(r.date)<=60).sort((a,b)=>a.date-b.date).slice(0,10);
+ const money=ok.reduce((a,r)=>a+(r.amt||0),0);
  const dn=U.cur.filter(r=>r.done).length,ag=ageAt(P.birth,T0);
- const counts={};for(const r of U.all)if(r.v.c!=='x'&&!r.done)counts[r.cat]=(counts[r.cat]||0)+1;
- const fresh=U.gov.filter(r=>r.fresh).slice(0,3),top=ranked(U.all.filter(r=>!r.done&&r.v.c!=='x'&&!r.urgent)).slice(0,4);
+ const counts={};for(const r of U.all)if(good(r)&&!r.done)counts[r.cat]=(counts[r.cat]||0)+1;
+ const fresh=U.gov.filter(r=>r.fresh&&r.v.c!=='x').slice(0,3),top=ranked(U.all.filter(r=>!r.done&&good(r)&&!r.urgent)).slice(0,5);
  let h=`<div class="hcard"><small>${esc(P.sido)}${P.sgg&&P.sgg!==P.sido?' '+esc(P.sgg):''} · 만 ${ag}세 · ${({student:'대학생',job:'구직자',worker:'직장인',self:'프리랜서',agri:'농어업인',home:'주부'}[P.status]||'청년')}</small>
-  <strong>받을 수 있는 혜택<br><em>${GD.st==='ok'?ok.length.toLocaleString():'…'}개</em></strong>
+  <strong>나에게 맞는 혜택<br><em>${GD.st==='ok'?ok.length.toLocaleString()+'개':'<span class="skel">찾는 중</span>'}</em></strong>
+  ${GD.st==='ok'&&money?`<p class="money">적힌 금액만 더해도 <b>최대 약 ${money>=10000?(money/10000).toFixed(1)+'억':money.toLocaleString()+'만'} 원</b><small>대출 제외 · 실제 받는 금액은 심사에 따라 달라요</small></p>`:''}
+  ${GD.st==='ok'&&chk.length?`<button type="button" class="chkmore" data-lf="check">확인하면 받을 수도 있는 혜택 ${chk.length.toLocaleString()}개 ›</button>`:''}
   <div class="hstat">${['soon','done','local'].map(k=>`<button type="button" data-lf="${k}"><b>${U.all.filter(LF[k].f).length}</b>${k==='local'?'우리 동네':LF[k].t}</button>`).join('')}</div>
   <button type="button" class="btn" data-tab="list">내 혜택 전체 보기</button></div>`;
+ if(!P.full)h+=`<button type="button" class="banner" id="moreinfo"><b>1분만 더 알려주면 더 정확해져요</b><span>소득·가족·지금 상황을 알려주면 ‘확인 필요’가 줄어들어요</span></button>`;
  if(ag!==null&&(ag<19||ag>39))h+=`<div class="info o">만 ${ag}세는 청년 혜택 대상 나이를 벗어날 수 있어요.</div>`;
  const urg=U.cur.filter(r=>r.urgent&&!r.done);if(urg.length)h+=`<h2>지금 상황에 꼭 필요한 지원</h2>`+urg.map(r=>row(r)).join('');
- if(soon.length)h+=`<h2>놓치지 마세요</h2><div class="hs">${soon.map(r=>`<button type="button" class="dcard" data-open="${esc(r.key)}"><span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘 마감'}</span><b>${esc(r.title)}</b><span>${esc(short(r.sub,26))}</span></button>`).join('')}</div>`;
+ if(soon.length)h+=`<h2>놓치지 마세요</h2><div class="hs">${soon.map(r=>`<button type="button" class="dcard" data-open="${esc(r.key)}"><span class="dd ${diff(r.date)<=7?'hot':''}">${diff(r.date)?'D-'+diff(r.date):'오늘 마감'}</span><b>${esc(short(r.title,30))}</b><span>${esc(short(r.sub,26))}</span></button>`).join('')}</div>`;
  h+=`<h2>나에게 딱 맞는 혜택</h2>${top.length?top.map(r=>row(r)).join(''):`<p class="empty">${GD.st==='ok'?'맞는 혜택을 찾지 못했어요.':'혜택을 찾는 중…'}</p>`}<button type="button" class="more" data-tab="list">전체 보기 ›</button>`;
  h+=`<h2>분야별로 보기</h2><div class="tiles">${Object.keys(CATK).filter(k=>k!=='etc').map(k=>`<button type="button" class="tile" data-cat="${k}"><span class="tdot ic-${k}"></span><b>${CATK[k]}</b><span>${counts[k]||0}개</span></button>`).join('')}</div>`;
  if(fresh.length)h+=`<h2>새로 생긴 혜택</h2>`+fresh.map(r=>row(r)).join('');
  h+=`<button type="button" class="banner" id="alertset"><b>${PUSH_ON?'알림이 켜져 있어요':'마감 알림 받기'}</b><span>${PUSH_ON?'마감 전과 새 혜택이 생기면 알려 드려요':'마감 일주일 전, 하루 전에 알려 드려요'}</span></button>`;
  return h;
 }
-function listRows(U){const q=GD.q.trim(),L=U.all.filter(r=>(!listF||LF[listF].f(r))&&(listCat==='all'||r.cat===listCat)&&(!q||(r.title+r.sub+(r.m?r.m.s.org+r.m.s.sum:'')).includes(q)));return listF==='soon'?L.sort((a,b)=>a.date-b.date):ranked(L)}
+function listRows(U){const q=GD.q.trim(),L=U.all.filter(r=>(listF?LF[listF].f(r):(r.done||(listAll?r.v.c!=='x':good(r))))&&(listCat==='all'||r.cat===listCat)&&(!q||(r.title+r.sub+(r.m?r.m.s.org+r.m.s.sum:'')).includes(q)));return listF==='soon'?L.sort((a,b)=>a.date-b.date):ranked(L)}
 function listView(U){
  const q=GD.q.trim(),L=listRows(U);
  return `${listF?`<div class="lfbar"><b>${LF[listF].t}만 보는 중</b><button type="button" data-lf="">전체 보기</button></div>`:''}<input type="text" id="gq" placeholder="혜택 검색 (예: 월세, 교통비, 자격증)" value="${esc(GD.q)}" autocomplete="off">
  <div class="filters">${[['all','전체'],...Object.entries(CATK)].map(([k,t])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${listCat===k}">${t}</button>`).join('')}</div>
- <p class="cnt">${GD.st==='ok'?`${L.length.toLocaleString()}개 · 받을 수 있는 것부터`:'정부 혜택 1만여 개에서 찾는 중…'}</p>
+ ${listF?'':`<div class="seg"><button type="button" id="lmode0" aria-pressed="${!listAll}">조건 맞는 것만</button><button type="button" id="lmode1" aria-pressed="${listAll}">확인 필요 포함</button></div>`}
+ <p class="cnt">${GD.st==='ok'?`${L.length.toLocaleString()}개 · 조건 맞는 것부터`:'정부 혜택 1만여 개에서 찾는 중…'}</p>
  <div id="rows">${L.slice(0,listShow).map(r=>row(r)).join('')||`<p class="empty">${listF==='done'?'아직 신청 완료한 혜택이 없어요.<br>신청한 뒤 오른쪽 동그라미를 눌러 체크하세요.':listF==='soon'?'30일 안에 마감되는 혜택이 없어요.':listF==='local'?'우리 동네 혜택을 찾지 못했어요.':'찾는 혜택이 없어요.'}</p>`}</div>
  ${L.length>listShow?`<button type="button" class="more" id="listmore">더 보기 (${(L.length-listShow).toLocaleString()}개)</button>`:''}
  ${GD.st==='err'?`<div class="info">정부 혜택 데이터는 앱 주소(github.io)에서 열 때 불러와요.</div>`:''}`;
@@ -614,19 +665,20 @@ function planView(U){
  const C=U.cur,tot=C.length,dn=C.filter(r=>r.done).length;
  const g=(t,L)=>L.length?`<h2>${t}</h2>`+L.map(r=>row(r,{circle:true,sub:r.date?`${md(r.date)}까지 · ${r.x.dlabel}`:r.sub})).join(''):'';
  const und=C.filter(r=>!r.done),by=(a,b)=>a.date-b.date,sv=r=>r.x.id.startsWith('sv-');
- return `<div class="pcard"><b>${dn} / ${tot}</b><span>신청 완료</span><div class="prog"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><small>신청했으면 오른쪽 동그라미를 눌러 체크하세요</small></div>`
+ const got=Object.values(RES).filter(v=>v==='got').length;
+ return `<div class="pcard"><b>${dn} / ${tot}</b><span>신청 완료${got?` · 받은 혜택 ${got}개`:''}</span><div class="prog"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><small>신청했으면 오른쪽 동그라미를 눌러 체크하세요</small></div>`
  +g('기한 지남',und.filter(r=>!sv(r)&&r.date&&diff(r.date)<0).sort(by))
  +g('이번 주',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>=0&&diff(r.date)<=7).sort(by))
  +g('이번 달',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>7&&diff(r.date)<=31).sort(by))
  +g('다가오는 일정',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>31).sort(by))
  +g('언제든 신청 · 꼭 챙길 것',ranked(und.filter(r=>!r.date&&!sv(r))))
  +(und.some(sv)?g('내가 담은 혜택',und.filter(sv)):`<h2>내가 담은 혜택</h2><p class="empty" style="text-align:left">혜택 상세에서 ‘내 일정에 담기’를 누르면 여기에 모여요.</p>`)
- +g('신청 완료',C.filter(r=>r.done))
+ +(C.some(r=>r.done)?`<h2>신청 완료</h2>`+C.filter(r=>r.done).map(r=>row(r,{circle:true,sub:({wait:'결과 기다리는 중',got:'받았어요 🎉',no:'선정되지 않았어요'})[RES[r.x.id]]||'결과를 기록해 보세요'})).join(''):'')
  +`<button type="button" class="banner" id="calall2"><b>마감일 캘린더에 넣기</b><span>아이폰 캘린더가 일주일 전·하루 전에 알려 줘요</span></button>`;
 }
 function moreView(){
  const it=(id,t,s)=>`<button type="button" class="mrow" id="${id}"><b>${t}</b><span>${s||''}</span><i>›</i></button>`;
- return `<div class="mlist">${it('editp','내 정보 수정','나이·지역·소득·관심 분야')}${it('alertset','알림 설정',PUSH_ON?'켜짐':'꺼짐')}${it('share','친구에게 공유하기','')}${it('policy','개인정보처리방침·이용약관','')}${it('resetall','처음부터 다시 하기','입력한 정보가 모두 지워져요')}</div>
+ return `<div class="mlist">${it('editp','내 정보 수정','나이·지역·소득·관심 분야')}${it('alertset','알림 설정',PUSH_ON?'켜짐':'꺼짐')}${it('share','친구에게 공유하기','')}${CONTACT?it('contact','문의·오류 제보',CONTACT):''}${it('policy','개인정보처리방침·이용약관','')}${it('resetall','처음부터 다시 하기','입력한 정보가 모두 지워져요')}</div>
  <div class="foot"><p><b>정부 공식 앱이 아니에요.</b> 개인이 만든 안내 앱이고, 혜택 정보는 행정안전부 「대한민국 공공서비스(혜택) 정보」를 매일 받아 정리해요${GD.meta?` (${GD.meta.updatedAt.slice(5,10).replace('-','.')} 업데이트)`:''}. 신청 전에 꼭 공식 사이트에서 확인하세요.</p>
  <p><b>내 정보는 이 휴대폰에만 저장돼요.</b> 푸시 알림을 켠 경우에만 알림 주소, 담은 혜택 이름·마감일, 시·군·구가 알림 서버에 저장돼요.</p>
  <p><b>광고 원칙.</b> 광고에는 항상 ‘광고’ 표시를 붙이고, 혜택 판정과 추천 순서에는 영향을 주지 않아요.</p>${OPERATOR||CONTACT?`<p>운영: ${esc(OPERATOR)}${CONTACT?' · 문의 '+esc(CONTACT):''}</p>`:''}</div>`;
@@ -639,10 +691,14 @@ function detailView(r){
   ${x.what?`<p>${esc(x.what)}</p>`:''}${x.maybe&&x.mnote?`<p class="mb">${x.mnote}</p>`:''}
   <h4 class="hw">이렇게 신청해요</h4><ol class="steps"><li><b>신청처</b> ${esc(x.where)}</li>${x.docs.length?`<li><b>준비 서류</b> 챙긴 서류는 체크해 두세요</li>`:''}</ol>
   ${x.docs.length?`<ul class="docs">${x.docs.map((t,k)=>`<li><label><input type="checkbox" data-doc="${x.id}|${k}" ${DOCS[x.id+'|'+k]?'checked':''}>${esc(t)}</label></li>`).join('')}</ul>`:''}
-  ${x.when?`<dl class="kv"><div><dt>소득은 이렇게 봐요</dt><dd>${esc(x.when)}</dd></div></dl>`:''}${x.tip?`<p class="tip">${esc(x.tip)}</p>`:''}`}
+  ${x.when?`<dl class="kv"><div><dt>소득은 이렇게 봐요</dt><dd>${esc(x.when)}</dd></div></dl>`:''}${x.tip?`<p class="tip">${esc(x.tip)}</p>`:''}${resBox(x.id,r.done)}
+  <p class="asof">${x.id.startsWith('sv-')?'정부24 공공서비스 정보에서 담은 혜택이에요.':`${CUR_ASOF} 기준으로 정리한 안내예요. 제도는 바뀔 수 있으니 신청 전 공식 사이트에서 꼭 확인하세요.`}</p>`}
  const s=r.m.s;return `<div class="dhead">${icon(r.cat)}<h1>${esc(s.n)}</h1><p class="lead">${esc(s.org)}${s.field?' · '+esc(s.field):''}</p></div>${checkBox(r.m.cs)}
-  ${s.sum?`<p>${esc(s.sum)}</p>`:''}<dl class="kv">${s.benefit?`<div><dt>받는 것</dt><dd>${esc(s.benefit)}</dd></div>`:''}${s.target?`<div><dt>지원 대상</dt><dd>${esc(s.target)}</dd></div>`:''}${s.due?`<div><dt>신청 기한</dt><dd>${esc(s.due)}</dd></div>`:''}${s.how?`<div><dt>신청 방법</dt><dd>${esc(s.how)}</dd></div>`:''}</dl>`;
+  ${s.sum?`<p>${esc(s.sum)}</p>`:''}<dl class="kv">${s.benefit?`<div><dt>받는 것</dt><dd>${esc(s.benefit)}</dd></div>`:''}${s.target?`<div><dt>지원 대상</dt><dd>${esc(s.target)}</dd></div>`:''}${s.due?`<div><dt>신청 기한</dt><dd>${esc(s.due)}</dd></div>`:''}${s.how?`<div><dt>신청 방법</dt><dd>${esc(s.how)}</dd></div>`:''}</dl>${resBox('sv-'+s.id,r.done)}
+  <p class="asof">정부24 「공공서비스(혜택) 정보」${s.mod?` · ${s.mod.slice(0,4)}년 ${+s.mod.slice(5,7)}월 ${+s.mod.slice(8,10)}일 수정`:''}${GD.meta?` · ${GD.meta.updatedAt.slice(5,10).replace('-','.')} 받아옴`:''}. 최종 자격은 신청처에서 확인해요.</p>`;
 }
+const CUR_ASOF='2026년 11월';
+function resBox(id,done){if(!done)return '';const v=RES[id]||'';return `<div class="res"><b>신청 결과는 어떻게 됐나요?</b><div class="seg">${[['wait','기다리는 중'],['got','받았어요'],['no','안 됐어요']].map(([k,t])=>`<button type="button" data-res="${esc(id)}|${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div></div>`}
 function detailCta(r){
  if(!r)return '';
  const url=r.kind==='c'?r.x.url:r.m.s.url,go=/^https?:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">신청하러 가기</a>`:'';
@@ -676,6 +732,7 @@ function renderPlan(){
  if(view==='plan'){renderGov();loadGD();syncPush();if(ADFIT_UNIT&&!document.getElementById('adfitjs')){const sc=document.createElement('script');sc.id='adfitjs';sc.async=true;sc.src='https://t1.daumcdn.net/kas/static/ba.min.js';document.body.appendChild(sc)}}
  $('ctaw').style.display='none';
 }
+function finishOnb(){MATCH=null;if(GD.for&&GD.for!==P.sido){GD.st='idle';GD.list=[]}view='plan';tab='home';detail=null;render();scrollTo(0,0);track('onb/done'+(P.full?'-full':'-quick'))}
 function render(){if(view==='onb'){$('ctaw').style.display='';$('tabbar').style.display='none';onb()}else renderApp();renderSheet()}
 
 function renderSheet(){
@@ -688,7 +745,7 @@ function renderSheet(){
   <p>${op}(이하 ‘운영자’)는 「청년 혜택 일정표」(이하 ‘서비스’)를 운영하며 다음과 같이 개인정보를 처리합니다.</p>
   <h4>1. 기기에만 저장하는 정보</h4><p>생년월일, 지역, 소득, 주거·가족 상황, 성별, 해당 사항, 관심 분야, 신청 완료 표시는 이용자의 휴대폰(브라우저 저장소)에만 저장되며 운영자에게 전송되지 않습니다. ‘처음부터 다시 하기’로 언제든 지울 수 있습니다.</p>
   <h4>2. 푸시 알림을 켠 경우 수집하는 정보</h4><p>항목: 푸시 알림 주소(기기 식별 토큰), 담은 혜택의 이름과 마감일, 시·도와 시·군·구<br>목적: 마감 알림과 지역 새 혜택 알림 발송<br>보관: 알림을 끄거나 알림 주소가 만료되면 지체 없이 삭제<br>처리 위탁: Supabase Inc.(데이터 보관), GitHub Inc.(알림 발송 작업)</p>
-  <h4>3. 광고</h4><p>광고가 표시되는 경우 광고 제공사가 쿠키 등으로 광고 이용 기록을 수집할 수 있습니다. 브라우저 설정에서 쿠키를 거부할 수 있습니다.</p>
+  ${GC_CODE?`<h4>익명 이용 통계</h4><p>어떤 화면이 많이 쓰이는지 알기 위해 GoatCounter로 화면 이동 횟수만 셉니다. 입력한 정보, 쿠키, 기기 식별자는 보내지 않습니다.</p>`:''}<h4>3. 광고</h4><p>광고가 표시되는 경우 광고 제공사가 쿠키 등으로 광고 이용 기록을 수집할 수 있습니다. 브라우저 설정에서 쿠키를 거부할 수 있습니다.</p>
   <h4>4. 이용자의 권리</h4><p>이용자는 언제든 알림을 끄고 정보 삭제를 요청할 수 있습니다. 문의: ${ct}</p>
   <h3 style="margin-top:22px">이용약관 요약</h3>
   <p>서비스는 공공데이터를 바탕으로 혜택 정보를 안내하며 정부 공식 서비스가 아닙니다. 안내 내용은 실제와 다를 수 있으며, 최종 자격과 신청은 각 기관의 공고를 따라야 합니다. 운영자는 안내 정보만으로 발생한 불이익에 대해 고의·중과실이 없는 한 책임을 지지 않습니다.</p>
@@ -711,9 +768,13 @@ function renderSheet(){
 }
 
 const $=id=>document.getElementById(id);
+/* 익명 사용 통계 (GoatCounter). GC_CODE에 내 GoatCounter 코드를 넣으면 켜져요. 개인정보·입력값은 보내지 않아요. */
+const GC_CODE='';
+if(GC_CODE&&location.hostname.endsWith('github.io')){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
+function track(p){try{if(GC_CODE&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}
 const bind={'f-hh':'hh','f-hhinc':'hhinc','f-sgg':'sgg','f-birth':'birth','f-co':'co','f-join':'join','f-sal':'sal','f-sido':'sido','f-mdate':'mdate','f-due':'due','f-kb':'kbirth','f-kids':'kids'};
 document.addEventListener('input',e=>{
- if(e.target.id==='gq'){GD.q=e.target.value;listShow=15;const m=document.getElementById('main');const U=unified(),L=listRows(U);document.getElementById('rows').innerHTML=L.slice(0,listShow).map(r=>row(r)).join('')||'<p class="empty">찾는 혜택이 없어요.</p>';const c=m.querySelector('.cnt');if(c)c.textContent=`${L.length.toLocaleString()}개 · 받을 수 있는 것부터`;const lm=document.getElementById('listmore');if(lm)lm.style.display=L.length>listShow?'':'none';return}
+ if(e.target.id==='gq'){GD.q=e.target.value;listShow=15;const m=document.getElementById('main');const U=unified(),L=listRows(U);document.getElementById('rows').innerHTML=L.slice(0,listShow).map(r=>row(r)).join('')||'<p class="empty">찾는 혜택이 없어요.</p>';const c=m.querySelector('.cnt');if(c)c.textContent=`${L.length.toLocaleString()}개 · 조건 맞는 것부터`;const lm=document.getElementById('listmore');if(lm)lm.style.display=L.length>listShow?'':'none';return}
  const k=bind[e.target.id];if(!k)return;
  P[k]=e.target.value;save();
  if(k==='sal'){const h=$('salh');if(h)h.textContent=P.sal?`월 약 ${Math.round(P.sal/12).toLocaleString()}만 원`:'아르바이트 포함, 없으면 0'}
@@ -732,6 +793,7 @@ document.addEventListener('click',e=>{
  const t=e.target;
  const op=t.closest('[data-open]');if(op){detail=op.dataset.open;render();scrollTo(0,0);return}
  if(t.closest('#dback')){detail=null;render();return}
+ const rs=t.closest('[data-res]');if(rs){const [k,v]=rs.dataset.res.split('|');RES[k]=RES[k]===v?'':v;save();render();return}
  const lf=t.closest('[data-lf]');if(lf){listF=lf.dataset.lf||null;listCat='all';listShow=15;tab='list';detail=null;render();scrollTo(0,0);return}
  const ct=t.closest('[data-cat]');if(ct){listCat=ct.dataset.cat;listShow=15;tab='list';detail=null;render();if(!ct.classList.contains('chip'))scrollTo(0,0);return}
  if(t.closest('#listmore')){listShow+=15;render();return}
@@ -756,8 +818,11 @@ document.addEventListener('click',e=>{
  if(t.dataset.close&&t===t.closest('.sheetbg')){sheet=null;renderSheet();return}
  const id=t.closest('button')?.id;
  if(id==='back'&&si>0){si--;render();return}
- if(id==='next'){syncInputs();if(view==='onb'&&!canStep(steps()[si])){const m=$('miss');if(m)m.textContent=MISS[steps()[si]]||'빠진 칸을 채워 주세요.';return}if(si<steps().length-1){si++;render();scrollTo(0,0)}else{MATCH=null;view='plan';tab='home';detail=null;render();scrollTo(0,0)}return}
+ if(id==='next'){syncInputs();if(view==='onb'&&!canStep(steps()[si])){const m=$('miss');if(m)m.textContent=MISS[steps()[si]]||'빠진 칸을 채워 주세요.';return}if(steps()[si]==='home'&&!P.full){finishOnb();return}if(si<steps().length-1){si++;render();scrollTo(0,0)}else{P.full=true;save();finishOnb()}return}
  if(id==='editp'){MATCH=null;view='onb';si=0;render();scrollTo(0,0);return}
+ if(id==='contact'){location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('[청년 혜택 앱] 문의');return}
+ if(id==='moreinfo'){view='onb';si=steps().indexOf('sal');render();scrollTo(0,0);return}
+ if(id==='lmode0'||id==='lmode1'){listAll=id==='lmode1';listShow=15;render();return}
  if(id==='addrule'){sheet={isNew:true,r:{id:'c'+Date.now(),cat:'start',title:'',amt:'',anchor:'none',offset:0,cond:'all',docs:'',contact:'인사팀',note:''}};renderSheet();return}
  if(id==='resetrules'){R=DEF_RULES.map(r=>({...r}));save();render();return}
  if(id==='closesh'){sheet=null;renderSheet();return}
