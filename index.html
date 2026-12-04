@@ -619,7 +619,7 @@ function unified(){
  const gov=(MATCH||[]).filter(m=>!SAVED[m.s.id]).map(m=>({key:'g:'+m.s.id,kind:'g',m,title:m.s.n,sub:short(m.s.benefit||m.s.sum,40),cat:govCat(m.s),v:verdict(m.cs),date:m.dd&&m.dd.active?m.dd.end:null,dsub:m.dd&&m.dd.upcoming?`${md(m.dd.start)}부터 신청`:'',done:!!DONE['sv-'+m.s.id],sc:m.sc,amt:amountOf(m.s.benefit),fresh:m.why.includes('새로 생긴 혜택'),local:m.why.includes('우리 동네 혜택')}));
  return {cur,gov,all:[...cur,...gov]};
 }
-const LF={soon:{t:'이번 달 마감',f:r=>!r.done&&r.v.c!=='x'&&r.date&&diff(r.date)>=0&&diff(r.date)<=30},done:{t:'신청 완료',f:r=>r.done},check:{t:'확인 필요 혜택',f:r=>r.v.c==='q'&&r.kind!=='c'&&!r.done},local:{t:'우리 동네 혜택',f:r=>r.local}};
+const LF={soon:{t:'이번 달 마감',f:r=>!r.done&&good(r)&&r.date&&diff(r.date)>=0&&diff(r.date)<=30},done:{t:'신청 완료',f:r=>r.done},check:{t:'확인 필요 혜택',f:r=>r.v.c==='q'&&r.kind!=='c'&&!r.done},local:{t:'우리 동네 혜택',f:r=>r.local}};
 const good=r=>r.v.c==='y'||(r.kind==='c'&&r.v.c!=='x');
 const ranked=L=>[...L].sort((a,b)=>VO[a.v.c]-VO[b.v.c]||b.sc-a.sc);
 function icon(cat){return `<span class="ic ic-${cat}" aria-hidden="true">${CATG[cat]}</span>`}
@@ -629,7 +629,7 @@ function row(r,opt={}){
  return `<div class="row ${r.done?'isdone':''}"><button type="button" class="rowmain" data-open="${esc(r.key)}">${icon(r.cat)}<span class="rt"><b>${esc(r.title)}</b><span>${esc(opt.sub||(r.dsub?r.dsub+' · ':'')+(r.sub||''))}</span></span></button>${right}</div>`;
 }
 function homeView(U){
- const ok=U.all.filter(r=>good(r)&&!r.done),chk=U.all.filter(r=>r.v.c==='q'&&r.kind!=='c'&&!r.done),soon=U.all.filter(r=>!r.done&&r.v.c!=='x'&&r.date&&diff(r.date)>=0&&diff(r.date)<=60).sort((a,b)=>a.date-b.date).slice(0,10);
+ const ok=U.all.filter(r=>good(r)&&!r.done),chk=U.all.filter(r=>r.v.c==='q'&&r.kind!=='c'&&!r.done),soon=U.all.filter(r=>!r.done&&good(r)&&r.date&&diff(r.date)>=0&&diff(r.date)<=60).sort((a,b)=>a.date-b.date).slice(0,10);
  const amts=ok.map(r=>r.amt||0).filter(Boolean).sort((a,b)=>b-a),money=amts.slice(0,3).reduce((a,b)=>a+b,0);
  const dn=U.cur.filter(r=>r.done).length,ag=ageAt(P.birth,T0);
  const counts={};for(const r of U.all)if(good(r)&&!r.done)counts[r.cat]=(counts[r.cat]||0)+1;
