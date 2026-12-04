@@ -387,16 +387,16 @@ function regionOK(s){
 function matchAll(){
  const u=myCodes(),out=[],CRX=(Array.isArray(P.crisis)?P.crisis:[]).filter(k=>k!=='none');
  for(const s of GD.list){
-  const C=new Set(s.c);let sure=true;const why=[],cs=[];
+  const C=new Set(s.c);let sure=true,spec=false;const why=[],cs=[];
   const r=regionOK(s);if(r===false)continue;if(r===null){if((s.rg||orgSido(s.org))&&P.sido)continue;sure=false;cs.push(ck(null,'사는 지역이 대상인지'))}
-  if(s.age){if(u.age==null)sure=false;else if(u.age<s.age[0]||u.age>s.age[1])continue;else if(s.age[0]>0||s.age[1]<100)cs.push(ck(true,`만 ${u.age}세 → ${s.age[0]}~${s.age[1]}세 대상`))}
-  if(INC.some(k=>C.has(k))&&!INC.every(k=>C.has(k))){if(!u.inc)sure=false;else if(!C.has(u.inc))continue;else cs.push(ck(true,`가구 소득 중위 약 ${u.pct??'50 이하'}% → 소득 기준 충족 (대략)`))}
-  const sT=T_GROUP.filter(k=>C.has(k));if(sT.length&&sT.length<T_GROUP.length){if(!u.t.some(k=>C.has(k)))continue;cs.push(ck(true,({JA0320:'대학생',JA0327:'구직자·실업자',JA0326:'직장인',JA0313:'농업인',JA0314:'어업인',JA0315:'축산업인',JA0316:'임업인',JA0322:'직업 무관',JA0330:'질병·질환자',JA0328:'등록 장애인',JA0329:'국가유공자',JA0302:'임신 중',JA0303:'출산·입양'})[u.t.find(k=>C.has(k))]+' 대상'))}
-  const sH=H_GROUP.filter(k=>C.has(k));if(sH.length&&sH.length<H_GROUP.length){if(!u.h.some(k=>C.has(k)))continue;cs.push(ck(true,({JA0413:'신규 전입',JA0414:'확대가족',JA0412:'무주택 가구',JA0404:'1인 가구',JA0411:'다자녀 가정',JA0403:'한부모가족',JA0401:'다문화가족',JA0402:'북한이탈주민',JA0410:'일반 가구'})[u.h.find(k=>C.has(k))]+' 대상'))}
+  if(s.age){if(u.age==null)sure=false;else if(u.age<s.age[0]||u.age>s.age[1])continue;else if(s.age[0]>0||s.age[1]<100){cs.push(ck(true,`만 ${u.age}세 → ${s.age[0]}~${s.age[1]}세 대상`));if(s.age[1]<=45&&s.age[1]-s.age[0]<=30)spec=true}}
+  if(INC.some(k=>C.has(k))&&!INC.every(k=>C.has(k))){if(!u.inc)sure=false;else if(!C.has(u.inc))continue;else{cs.push(ck(true,`가구 소득 중위 약 ${u.pct??'50 이하'}% → 소득 기준 충족 (대략)`));spec=true}}
+  const sT=T_GROUP.filter(k=>C.has(k));if(sT.length&&sT.length<T_GROUP.length){if(!u.t.some(k=>C.has(k)))continue;spec=true;cs.push(ck(true,({JA0320:'대학생',JA0327:'구직자·실업자',JA0326:'직장인',JA0313:'농업인',JA0314:'어업인',JA0315:'축산업인',JA0316:'임업인',JA0322:'직업 무관',JA0330:'질병·질환자',JA0328:'등록 장애인',JA0329:'국가유공자',JA0302:'임신 중',JA0303:'출산·입양'})[u.t.find(k=>C.has(k))]+' 대상'))}
+  const sH=H_GROUP.filter(k=>C.has(k));if(sH.length&&sH.length<H_GROUP.length){if(!u.h.some(k=>C.has(k)))continue;spec=true;cs.push(ck(true,({JA0413:'신규 전입',JA0414:'확대가족',JA0412:'무주택 가구',JA0404:'1인 가구',JA0411:'다자녀 가정',JA0403:'한부모가족',JA0401:'다문화가족',JA0402:'북한이탈주민',JA0410:'일반 가구'})[u.h.find(k=>C.has(k))]+' 대상'))}
   if(C.has('JA0101')!==C.has('JA0102')){const need=C.has('JA0101')?'m':'f';if(P.gender===need)cs.push(ck(true,need==='m'?'남성 대상':'여성 대상'));else if(P.gender==='m'||P.gender==='f')continue;else{sure=false;cs.push(ck(null,need==='m'?'남성 대상':'여성 대상'))}}
   let sc=0;
   if(s.age){const span=s.age[1]-s.age[0];if(s.age[1]<=39&&s.age[0]>=15)sc+=4;else if(span<=30)sc+=2}
-  if(r===true&&(s.rg||orgSido(s.org))){const loc=s.rg!==undefined?!!(s.sg&&s.sg===P.sgg):P.sgg&&(s.org||'').includes(P.sgg.replace(/(시|군|구)$/,''));sc+=loc?5:2;why.push(loc?'우리 동네 혜택':'우리 시·도 혜택');cs.push(ck(true,`${loc?P.sgg:P.sido} 주민 대상`))}
+  if(r===true&&(s.rg||orgSido(s.org))){const loc=s.rg!==undefined?!!(s.sg&&s.sg===P.sgg):P.sgg&&(s.org||'').includes(P.sgg.replace(/(시|군|구)$/,''));sc+=loc?5:2;if(loc)spec=true;why.push(loc?'우리 동네 혜택':'우리 시·도 혜택');cs.push(ck(true,`${loc?P.sgg:P.sido} 주민 대상`))}
   if(sT.length&&sT.length<T_GROUP.length)sc+=3;
   if(sH.length&&sH.length<H_GROUP.length)sc+=3;
   if(INC.some(k=>C.has(k))&&!INC.every(k=>C.has(k)))sc+=2;
@@ -407,7 +407,7 @@ function matchAll(){
   if(!s.age&&!sT.length&&!sH.length)sc-=2;
   const dd=s.dd;if(dd&&dd.ended)cs.push(ck(false,`이번 신청은 ${md(dd.end)}에 끝났어요 (다음 공고를 기다려야 해요)`));
   else if(dd&&dd.active&&diff(dd.end)<=30){sc+=3;why.push(`${md(dd.end)} 마감`)}
-  if(!cs.length)cs.push(ck(null,'자격 조건이 정리돼 있지 않아요 (원문 확인)'));
+  if(!spec)cs.push(ck(null,cs.length?'청년·내 상황이 대상인지 (원문 확인)':'자격 조건이 정리돼 있지 않아요 (원문 확인)'));
   cs.push(ck(null,'세부 선정 기준은 신청처에서 확인',true));
   out.push({s,sure,why,sc,cs,dd});
  }
@@ -630,13 +630,13 @@ function row(r,opt={}){
 }
 function homeView(U){
  const ok=U.all.filter(r=>good(r)&&!r.done),chk=U.all.filter(r=>r.v.c==='q'&&r.kind!=='c'&&!r.done),soon=U.all.filter(r=>!r.done&&r.v.c!=='x'&&r.date&&diff(r.date)>=0&&diff(r.date)<=60).sort((a,b)=>a.date-b.date).slice(0,10);
- const money=ok.reduce((a,r)=>a+(r.amt||0),0);
+ const amts=ok.map(r=>r.amt||0).filter(Boolean).sort((a,b)=>b-a),money=amts.slice(0,3).reduce((a,b)=>a+b,0);
  const dn=U.cur.filter(r=>r.done).length,ag=ageAt(P.birth,T0);
  const counts={};for(const r of U.all)if(good(r)&&!r.done)counts[r.cat]=(counts[r.cat]||0)+1;
  const fresh=U.gov.filter(r=>r.fresh&&r.v.c!=='x').slice(0,3),top=ranked(U.all.filter(r=>!r.done&&good(r)&&!r.urgent)).slice(0,5);
  let h=`<div class="hcard"><small>${esc(P.sido)}${P.sgg&&P.sgg!==P.sido?' '+esc(P.sgg):''} · 만 ${ag}세 · ${({student:'대학생',job:'구직자',worker:'직장인',self:'프리랜서',agri:'농어업인',home:'주부'}[P.status]||'청년')}</small>
   <strong>나에게 맞는 혜택<br><em>${GD.st==='ok'?ok.length.toLocaleString()+'개':'<span class="skel">찾는 중</span>'}</em></strong>
-  ${GD.st==='ok'&&money?`<p class="money">적힌 금액만 더해도 <b>최대 약 ${money>=10000?(money/10000).toFixed(1)+'억':money.toLocaleString()+'만'} 원</b><small>대출 제외 · 실제 받는 금액은 심사에 따라 달라요</small></p>`:''}
+  ${GD.st==='ok'&&money?`<p class="money">금액이 큰 혜택 ${Math.min(3,amts.length)}개만 받아도 <b>최대 약 ${money>=10000?(money/10000).toFixed(1)+'억':money.toLocaleString()+'만'} 원</b><small>혜택에 적힌 최대 금액 기준 · 대출 제외 · 실제 금액은 심사에 따라 달라요</small></p>`:''}
   ${GD.st==='ok'&&chk.length?`<button type="button" class="chkmore" data-lf="check">확인하면 받을 수도 있는 혜택 ${chk.length.toLocaleString()}개 ›</button>`:''}
   <div class="hstat">${['soon','done','local'].map(k=>`<button type="button" data-lf="${k}"><b>${U.all.filter(LF[k].f).length}</b>${k==='local'?'우리 동네':LF[k].t}</button>`).join('')}</div>
   <button type="button" class="btn" data-tab="list">내 혜택 전체 보기</button></div>`;
