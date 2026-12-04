@@ -613,13 +613,14 @@ function listView(U){
 function planView(U){
  const C=U.cur,tot=C.length,dn=C.filter(r=>r.done).length;
  const g=(t,L)=>L.length?`<h2>${t}</h2>`+L.map(r=>row(r,{circle:true,sub:r.date?`${md(r.date)}까지 · ${r.x.dlabel}`:r.sub})).join(''):'';
- const und=C.filter(r=>!r.done),by=(a,b)=>a.date-b.date;
+ const und=C.filter(r=>!r.done),by=(a,b)=>a.date-b.date,sv=r=>r.x.id.startsWith('sv-');
  return `<div class="pcard"><b>${dn} / ${tot}</b><span>신청 완료</span><div class="prog"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><small>신청했으면 오른쪽 동그라미를 눌러 체크하세요</small></div>`
- +g('기한 지남',und.filter(r=>r.date&&diff(r.date)<0).sort(by))
- +g('이번 주',und.filter(r=>r.date&&diff(r.date)>=0&&diff(r.date)<=7).sort(by))
- +g('이번 달',und.filter(r=>r.date&&diff(r.date)>7&&diff(r.date)<=31).sort(by))
- +g('다가오는 일정',und.filter(r=>r.date&&diff(r.date)>31).sort(by))
- +g('언제든 신청',ranked(und.filter(r=>!r.date)))
+ +g('기한 지남',und.filter(r=>!sv(r)&&r.date&&diff(r.date)<0).sort(by))
+ +g('이번 주',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>=0&&diff(r.date)<=7).sort(by))
+ +g('이번 달',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>7&&diff(r.date)<=31).sort(by))
+ +g('다가오는 일정',und.filter(r=>!sv(r)&&r.date&&diff(r.date)>31).sort(by))
+ +g('언제든 신청 · 꼭 챙길 것',ranked(und.filter(r=>!r.date&&!sv(r))))
+ +(und.some(sv)?g('내가 담은 혜택',und.filter(sv)):`<h2>내가 담은 혜택</h2><p class="empty" style="text-align:left">혜택 상세에서 ‘내 일정에 담기’를 누르면 여기에 모여요.</p>`)
  +g('신청 완료',C.filter(r=>r.done))
  +`<button type="button" class="banner" id="calall2"><b>마감일 캘린더에 넣기</b><span>아이폰 캘린더가 일주일 전·하루 전에 알려 줘요</span></button>`;
 }
