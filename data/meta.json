@@ -1,19 +1,19 @@
 {
- "updatedAt": "2026-12-07T19:07:13.247Z",
- "apiTotal": 10898,
- "kept": 9901,
- "updates": 365,
+ "updatedAt": "2026-12-08T18:59:16.772Z",
+ "apiTotal": 10892,
+ "kept": 9897,
+ "updates": 415,
  "split": 2,
  "regions": {
   "all": 1113,
-  "seoul": 1122,
+  "seoul": 1123,
   "busan": 364,
   "daegu": 286,
   "incheon": 336,
   "daejeon": 131,
   "ulsan": 214,
   "sejong": 77,
-  "gyeonggi": 1206,
+  "gyeonggi": 1204,
   "gangwon": 553,
   "chungbuk": 523,
   "chungnam": 726,
@@ -21,7 +21,7 @@
   "jngj": 1007,
   "gyeongbuk": 741,
   "gyeongnam": 656,
-  "jeju": 168
+  "jeju": 165
  },
  "source": "행정안전부 대한민국 공공서비스(혜택) 정보"
 }
