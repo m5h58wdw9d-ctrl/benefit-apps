@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-10T19:22:23.953Z",
- "apiTotal": 10874,
- "kept": 9879,
- "updates": 481,
+ "updatedAt": "2026-12-11T19:18:02.899Z",
+ "apiTotal": 10872,
+ "kept": 9877,
+ "updates": 514,
  "split": 2,
  "regions": {
   "all": 1113,
@@ -20,7 +20,7 @@
   "jeonbuk": 678,
   "jngj": 1007,
   "gyeongbuk": 741,
-  "gyeongnam": 656,
+  "gyeongnam": 654,
   "jeju": 165
  },
  "source": "행정안전부 대한민국 공공서비스(혜택) 정보"
