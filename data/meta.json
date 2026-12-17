@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-16T18:41:43.581Z",
- "apiTotal": 10860,
- "kept": 9866,
- "updates": 480,
+ "updatedAt": "2026-12-17T18:41:30.833Z",
+ "apiTotal": 10858,
+ "kept": 9864,
+ "updates": 486,
  "split": 2,
  "regions": {
   "all": 1113,
@@ -19,7 +19,7 @@
   "chungnam": 725,
   "jeonbuk": 679,
   "jngj": 1007,
-  "gyeongbuk": 741,
+  "gyeongbuk": 739,
   "gyeongnam": 651,
   "jeju": 165
  },
