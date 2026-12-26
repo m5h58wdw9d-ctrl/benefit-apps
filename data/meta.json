@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-25T18:44:25.102Z",
- "apiTotal": 10849,
- "kept": 9855,
- "updates": 497,
+ "updatedAt": "2026-12-26T18:39:08.057Z",
+ "apiTotal": 10850,
+ "kept": 9856,
+ "updates": 463,
  "split": 2,
  "regions": {
   "all": 1113,
@@ -13,7 +13,7 @@
   "daejeon": 131,
   "ulsan": 213,
   "sejong": 76,
-  "gyeonggi": 1176,
+  "gyeonggi": 1177,
   "gangwon": 553,
   "chungbuk": 523,
   "chungnam": 725,
