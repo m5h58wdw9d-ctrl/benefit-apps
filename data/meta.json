@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-27T18:39:23.795Z",
- "apiTotal": 10852,
- "kept": 9858,
- "updates": 468,
+ "updatedAt": "2026-12-28T18:47:18.028Z",
+ "apiTotal": 10860,
+ "kept": 9865,
+ "updates": 475,
  "split": 2,
  "regions": {
   "all": 1114,
-  "seoul": 1120,
+  "seoul": 1127,
   "busan": 365,
   "daegu": 286,
   "incheon": 338,
